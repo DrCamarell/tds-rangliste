@@ -19,7 +19,7 @@ def main():
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         for f in sorted(SRC.rglob("*")):
             rel = f.relative_to(SRC)
-            if f.is_dir() or set(rel.parts) & SKIP_DIRS or f.suffix.lower() in SKIP_SUFFIX or f.name.startswith("."):
+            if f.is_dir() or set(rel.parts) & SKIP_DIRS or (f.suffix.lower() in SKIP_SUFFIX and f.name != "LICENSES.md") or f.name.startswith("."):
                 continue
             z.write(f, Path("tds-rangliste") / rel)
             n += 1

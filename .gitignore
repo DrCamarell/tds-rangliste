@@ -8,3 +8,6 @@ migration/
 CLAUDE.md
 STATUS.md
 BACKLOG.md
+
+# third-party logos: shipped in the ZIP, not in the public repo
+plugin/tds-rangliste/page/assets/*.png

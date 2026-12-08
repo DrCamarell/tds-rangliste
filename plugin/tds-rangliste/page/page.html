@@ -1,0 +1,1701 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Torneo di Spada Liga – Jahresrangliste</title>
+<link rel="icon" href="assets/schildwache-logo.png">
+<link rel="stylesheet" href="shared/fonts.css">
+<link rel="stylesheet" href="shared/camarell.css">
+<style>
+  /* TdS-Akzent: Gelb-Orange des Liga-Plakats (#faaf40). Flächen in Orange mit dunkler Schrift,
+     Akzent-Text im hellen Thema dunkler (--accent-text) wegen Kontrast. */
+  :root{--accent:#faaf40;--accent-hover:#f39c1e;--accent-ink:#141414;--accent-weak:#fdf0d9;--accent-text:#9a5a00}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){--accent:#faaf40;--accent-hover:#ffc062;--accent-ink:#141414;--accent-weak:#33260f;--accent-text:#faaf40}
+  }
+  :root[data-theme="dark"]{--accent:#faaf40;--accent-hover:#ffc062;--accent-ink:#141414;--accent-weak:#33260f;--accent-text:#faaf40}
+  body{margin:0;font-size:15px;line-height:1.5}
+  .ca-header .ca-home{color:var(--accent-text)}
+  .homelink{display:block;text-decoration:none;cursor:pointer}
+  .homelink:hover .ca-home{text-decoration:underline}
+  .logos{margin-left:auto;display:flex;align-items:center;gap:16px}
+  .logos img{vertical-align:middle;height:44px;width:auto}
+  .logos .ddhf{height:34px}
+  .logos .ca-seg button{padding:4px 10px}
+  @media (max-width:640px){ .logos .ddhf{height:24px} .logos{gap:10px} }
+  .legal{margin-top:16px;align-items:start;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+  .legal details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 18px;font-size:14px}
+  .legal summary{font:700 21px/1.4 var(--serif);cursor:pointer}
+  .legal summary::marker{color:var(--accent-text)}
+  .legal details[open] summary{margin-bottom:8px}
+  .legal p{margin:0 0 8px}
+  a{color:var(--accent-text)}
+  footer.site a{color:inherit}
+  main{max-width:1500px;margin:0 auto;padding:20px 16px 40px}
+  h2{font-family:var(--serif);font-weight:700;font-size:28px;margin:22px 0 2px}
+  h3{font-family:var(--serif);font-weight:700;font-size:21px;margin:0 0 8px}
+  .controls{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .ctl{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .ctl > span{min-width:110px;font-size:13px;font-weight:600;color:var(--muted)}
+  .ctl .ca-seg{flex-wrap:wrap;min-width:0;max-width:100%}
+  main > *{min-width:0}
+  .ctl .ca-seg button{flex:0 0 auto}
+  .colpick{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
+  th .sort{border:0;background:none;padding:0;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;white-space:nowrap}
+  th .sort:hover{color:var(--accent-text)}
+  .info{display:inline-block;width:16px;height:16px;margin-left:5px;padding:0;border:1.5px solid var(--accent-text);border-radius:50%;background:none;color:var(--accent-text);font:italic 700 11px/13px Georgia,serif;text-transform:none;letter-spacing:0;vertical-align:middle;cursor:pointer;position:relative}
+  .info::after{content:"";position:absolute;inset:-7px}
+  .info[aria-expanded="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .pick{display:inline-flex;align-items:center}
+  #pop{position:fixed;z-index:20;width:max-content;max-width:min(300px,calc(100vw - 16px));background:var(--panel);color:var(--ink);border:1px solid var(--line2);border-top:3px solid var(--accent);border-radius:8px;box-shadow:0 8px 28px rgba(0,0,0,.3);padding:10px 12px;font-size:14px;line-height:1.45}
+  #q{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line2);border-radius:8px;padding:7px 12px;width:min(360px,100%)}
+  #q:focus{outline:2px solid var(--accent);outline-offset:1px}
+  #found .wrap{margin-bottom:18px}
+  .report{margin:16px 0 0;padding:8px 14px;background:var(--accent-weak);border-left:4px solid var(--accent);border-radius:6px;font-size:14px}
+  a.club-link{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}
+  a.club-link:hover{color:var(--accent-text)}
+  a.who-link{color:var(--ink);font-weight:600;text-decoration:none}
+  a.who-link:hover{color:var(--accent-text);text-decoration:underline}
+  .who.toggle::before{margin-right:2px}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px 0}
+  .tile{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .tile > span{display:block;font-size:12px;color:var(--muted)}
+  .tile b{font-size:21px;font-variant-numeric:tabular-nums}
+  #profile h3{margin:24px 0 8px}
+  :root{--series-1:#257de0;--series-2:#f47230}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--series-1:#338ced;--series-2:#e76624} }
+  :root[data-theme="dark"]{--series-1:#338ced;--series-2:#e76624}
+  .chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+  .chartHead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+  .chartHead .ca-seg{flex-wrap:wrap}
+  .legend{display:flex;gap:16px;font-size:14px}
+  .legend .key{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+  .key.s-Seitschwert{background:var(--series-1)} .key.s-Rapier{background:var(--series-2)}
+  .plot{overflow-x:auto}
+  .plot svg{display:block;font-family:var(--sans)}
+  .plot .grid{stroke:var(--line);stroke-width:1}
+  .plot .yearline{stroke:var(--line2);stroke-width:1}
+  .plot .cross{stroke:var(--muted);stroke-width:1}
+  .plot .tick{fill:var(--muted);font-size:11px}
+  .plot .year{fill:var(--ink);font-size:13px;font-weight:600}
+  .plot .endlabel{fill:var(--ink);font-size:12px;font-weight:600}
+  .plot .line{fill:none;stroke-width:2;stroke-linejoin:round}
+  .plot .dot{stroke:var(--panel);stroke-width:2}
+  .plot .line.s-Seitschwert{stroke:var(--series-1)} .plot .dot.s-Seitschwert{fill:var(--series-1)}
+  .plot .line.s-Rapier{stroke:var(--series-2)} .plot .dot.s-Rapier{fill:var(--series-2)}
+  .plot .hit{fill:transparent;cursor:pointer}
+  .plot .hit:focus-visible{outline:2px solid var(--accent)}
+  .asTable summary{cursor:pointer;font-size:14px;margin:8px 0}
+  .fights summary{cursor:pointer;font:700 21px/1.4 var(--serif);margin:24px 0 8px}
+  td.places{white-space:normal;min-width:150px}
+  .meta{color:var(--muted);font-size:14px;margin:0 0 12px}
+  .badge{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--info-bg);color:var(--info-ink);vertical-align:middle;margin-left:8px}
+  .clubrank th,.clubrank td{padding-left:7px;padding-right:7px}
+  .clubrank th{letter-spacing:0;font-size:11px}
+  .clubrank th{white-space:normal;vertical-align:bottom}
+  .clubrank td{font-size:14px}
+  .clubrank td:nth-child(2){white-space:normal;min-width:180px}
+  .tourlist th,.tourlist td{padding-left:6px;padding-right:6px;white-space:normal;font-size:14px}
+  .tourlist th{letter-spacing:0;font-size:11px}
+  /* highest stage reached: the row is tinted like with a text marker and keeps it when re-sorted */
+  .mark-final{--mark:rgba(250,204,21,.26)}
+  .mark-third{--mark:rgba(249,115,22,.20)}
+  .mark-semi{--mark:rgba(168,85,247,.18)}
+  .mark-quarter{--mark:rgba(59,130,246,.18)}
+  .mark-early{--mark:rgba(20,184,166,.17)}
+  .mark-champions{--mark:rgba(34,197,94,.17)}
+  .mark-withdrawn{--mark:rgba(148,163,184,.28)}
+  tr.marked td{background:var(--mark)}
+  .marklegend{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;font-size:13px}
+  .marklegend span{background:var(--mark);border-radius:4px;padding:1px 10px}
+  .marklegend label{margin-right:6px}
+  body.nomarks tr.marked td{background:transparent}
+  body.nomarks .marklegend span{display:none}
+  .evtable th,.evtable td{padding-left:6px;padding-right:6px;font-size:14px}
+  .evtable th{letter-spacing:0;font-size:11px;white-space:normal;vertical-align:bottom}
+  .evtable td:nth-child(3){white-space:normal;min-width:140px}
+  .formatbox{margin:0 0 12px}
+  .clublogo{object-fit:contain;width:96px;height:96px;margin-right:16px}
+  h2.withlogo{display:flex;align-items:center;margin-bottom:2px}
+  .logonote{color:var(--muted);font-size:12px;margin:0 0 12px}
+  .ctl.stand{margin:0 0 10px}
+  .poolbox{margin:14px 0 6px}
+  .poolbox h4{margin:0 0 4px}
+  .poolbox h5{margin:10px 0 6px;font-size:15px}
+  .poolgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,600px),1fr));gap:12px}
+  .poolgrid .roundname{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;margin:0 0 4px}
+  .ctl.stand .ca-seg{flex-wrap:wrap}
+  .formatbox summary{cursor:pointer;font-size:14px}
+  .formatbox .wrap{margin-top:8px}
+  .bracketbox{overflow-x:auto;margin:0 0 12px;padding-bottom:4px}
+  .bracket{position:relative;display:flex;gap:36px;width:max-content}
+  .bracket .round{display:flex;flex-direction:column;gap:8px;flex:0 0 250px}
+  .bracket .slots{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:10px}
+  .bracket svg{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+  .bracket path{fill:none;stroke:var(--muted);stroke-width:1.5}
+  .bracket .match{position:relative}
+  .thirdplace{width:250px;margin-top:12px;display:flex;flex-direction:column;gap:8px}
+  .bracketbox .roundname{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;margin:0}
+  .match{background:var(--panel);border:1px solid var(--line2);border-radius:8px;padding:6px 10px;font-size:14px}
+  .match .side{display:flex;justify-content:space-between;gap:10px}
+  .match .side.won{font-weight:700}
+  .match .side.won b{color:var(--accent-text)}
+  .match .bouts{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;white-space:normal}
+  .tourlist td:nth-child(3),.tourlist .n{white-space:nowrap}
+  .tourlist td:first-child{min-width:120px}
+  .tourlist td:nth-child(2){min-width:130px}
+  .tourlist td:nth-child(4){min-width:130px}
+  #profile .controls{margin-bottom:12px}
+  tr.noplace td{opacity:.65}
+  tr.noplace td:first-child{opacity:1}
+  tr.divider td{background:var(--warn-bg);color:var(--warn-ink);white-space:normal;font-size:14px}
+  .trend{display:inline-block;min-width:36px;text-align:left;margin-left:6px;font-size:12px;white-space:nowrap;color:var(--muted)}
+  .trend.up{color:#1a7f37;font-weight:600}
+  .trend.down{color:#b3261e;font-weight:600}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .trend.up{color:#5fd17a}:root:not([data-theme="light"]) .trend.down{color:#ff8a80}}
+  :root[data-theme="dark"] .trend.up{color:#5fd17a}
+  :root[data-theme="dark"] .trend.down{color:#ff8a80}
+  #ewigN{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line2);border-radius:8px;padding:6px 10px}
+  .wrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+  table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+  th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+  th{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;background:var(--panel);position:sticky;top:0}
+  td.n,th.n{text-align:right}
+  td.score{font-weight:600;color:var(--accent-text)}
+  td.verein{white-space:normal;color:var(--muted);min-width:160px}
+  tr.row{cursor:pointer}
+  tr.row:hover td{background:var(--accent-weak)}
+  tr.row[aria-expanded="true"] td{background:var(--accent-weak)}
+  .who{border:0;background:none;padding:0;font:inherit;font-weight:600;color:var(--ink);cursor:pointer;text-align:left}
+  .who::before{content:"▸";display:inline-block;width:1em;color:var(--accent-text);transition:transform .15s}
+  tr.row[aria-expanded="true"] .who::before{transform:rotate(90deg)}
+  tr.detail td{background:var(--bg);padding:10px 10px 14px 34px;white-space:normal}
+  .detail table{width:auto;min-width:min(720px,100%);background:var(--panel);border:1px solid var(--line);border-radius:8px}
+  .detail th{position:static}
+  tr.detail .detail td,tr.detail .detail th{white-space:nowrap;padding:8px 10px}
+  .st{font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px}
+  .st.zaehlt{background:var(--accent);color:var(--accent-ink)}
+  .st.gestrichen{background:var(--info-bg);color:var(--info-ink)}
+  .st.unter4{background:var(--warn-bg);color:var(--warn-ink)}
+  .cards{display:inline-flex;gap:4px}
+  .card{display:inline-block;min-width:18px;height:22px;border-radius:3px;font-size:12px;font-weight:600;line-height:22px;text-align:center;padding:0 4px}
+  .card.y{background:#f2c200;color:#141414}.card.r{background:#c81e1e;color:#fff}.card.b{background:#141414;color:#fff;outline:1px solid var(--line2)}
+  .none{color:var(--muted)}
+  .explain{margin-top:28px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .explain p,.explain li{max-width:75ch}
+  .explain ul{padding-left:20px;margin:6px 0}
+  footer.site{max-width:1500px;margin:0 auto;padding:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+  @media (max-width:640px){ .ctl > span{min-width:0;width:100%} h2{font-size:24px} td.verein{min-width:120px} }
+</style>
+</head>
+<body>
+<header class="ca-header">
+  <a class="ca-titles homelink" id="homelink" href="#" style="border-left:0;padding-left:0">
+    <span class="ca-home">La Lega del Torneo di Spada</span>
+    <h1>Jahresrangliste</h1>
+  </a>
+  <div class="logos">
+    <div class="ca-seg ca-lang" id="lang" role="group" aria-label="Sprache / Language"></div>
+    <img data-weapon="seitschwert" class="ddhf ca-only-light" src="assets/ddhf-seitschwert-light.png" alt="DDHF Seitschwert">
+    <img data-weapon="seitschwert" class="ddhf ca-only-dark" src="assets/ddhf-seitschwert-dark.png" alt="DDHF Seitschwert">
+    <img data-weapon="rapier" class="ddhf ca-only-light" src="assets/ddhf-rapier-light.png" alt="DDHF Rapier">
+    <img data-weapon="rapier" class="ddhf ca-only-dark" src="assets/ddhf-rapier-dark.png" alt="DDHF Rapier">
+    <a href="https://schildwache-potsdam.de/torneo-di-spada-liga" title="Torneo di Spada Liga bei Schildwache Potsdam e.V."><img src="assets/schildwache-logo.png" alt="Schildwache Potsdam e.V."></a>
+  </div>
+</header>
+
+<main>
+  <div class="controls">
+    <div class="ctl"><span>Namenssuche</span><input type="search" id="q" placeholder="Name eingeben …" autocomplete="off" aria-label="Nach Namen suchen"></div>
+    <div class="ctl"><span>Jahr</span><div class="ca-seg" id="years" role="group" aria-label="Jahr"></div></div>
+    <div class="ctl" id="modeRow" hidden><span>Wertung über</span><div class="ca-seg ca-quiet" id="mode" role="group" aria-label="Wertung über"></div></div>
+    <div class="ctl" id="nRow" hidden><span>Turniere im Score</span><select id="ewigN" aria-label="Turniere im Score"></select></div>
+    <div class="ctl" id="listsRow"><span>Rangliste</span><div class="ca-seg" id="lists" role="group" aria-label="Rangliste"></div></div>
+    <div class="ctl"><span>Ansicht</span><div class="ca-seg ca-quiet" id="view" role="group" aria-label="Ansicht"></div></div>
+    <div class="ctl" id="trendRow" hidden><span>Auf- und Abstieg</span><label class="ca-check"><input type="checkbox" id="trend"><span>Pfeile anzeigen</span></label></div>
+    <div class="ctl" id="colsRow"><span>Spalten</span><div class="colpick" id="cols"></div></div>
+    <div class="ctl"><span>Übersichten</span><a class="ca-btn" href="#events">Eventübersicht</a> <a class="ca-btn" href="#turniere">Einzelturnierübersicht</a> <a class="ca-btn" href="#standorte">Standortübersicht</a> <a class="ca-btn" href="#vereine">Vereinsranking</a></div>
+    <div class="ctl" id="extrasRow"><span>Zusatzturniere</span><div class="ca-seg ca-quiet" id="extras" role="group" aria-label="Zusatzturnier"></div></div>
+  </div>
+
+  <h2 id="title"></h2>
+  <p class="meta" id="meta"></p>
+  <div id="found" hidden></div>
+
+  <div class="wrap" id="rankwrap">
+    <table>
+      <thead><tr id="head"></tr></thead>
+      <tbody id="body"></tbody>
+    </table>
+  </div>
+
+  <div id="profile" hidden></div>
+
+  <p class="report">Fehler entdeckt? Bitte meldet ihn an
+    <a href="mailto:events@schildwache-potsdam.de?subject=TdS-Rangliste%3A%20Fehler">events@schildwache-potsdam.de</a>.</p>
+
+  <section class="explain">
+    <h3>So wird gewertet</h3>
+    <p><b>Begriffe:</b> Ein <b>Event</b> ist eine Veranstaltung an einem Standort und Termin (1 bis 3 Tage). Ein Event
+      besteht aus <b>Turnieren</b>, z. B. Seitschwert Offen oder Seitschwert Damen+. <b>Disziplin</b> ist die Waffe
+      (Seitschwert, Rapier), <b>Kategorie</b> ist Offen oder Damen+. Qualifier bzw. Pools, Championsrunde und Finalrunden
+      gehören zu einem Turnier, auch wenn die Turniersoftware sie getrennt führt. Ein <b>Gefecht</b> ist eine Paarung
+      zweier Fechtender (bzw. Teams); es besteht aus mehreren <b>Gängen</b> (Waffengängen), typischerweise 3 bis 5, je nach Eventformat und Zusatzregeln teils auch mehr.</p>
+    <p>Gezählt wird <b>jeder Waffengang jedes Gefechts</b>: Pool, Qualifier, Championsrunde, K.-o.-Runden,
+      Finale und Zusatzgänge. Sieg oder Niederlage spielt keine Rolle. Je Person und Turnier gibt es drei Quoten über alle Gänge:</p>
+    <ul>
+      <li><b>Unbeschadet %</b> (Survival Percentage): Gänge, in denen der Gegner 0 Punkte bekam, geteilt durch alle Gänge.
+        Ein Gang mit 0:0 zählt wie in der Turniersoftware für beide als unbeschadet; bei Events ab dem 30.11.2026 zählt er für beide als verloren.</li>
+      <li><b>Punkte %</b>: eigene Punkte geteilt durch die höchstmöglichen Punkte (3 je Gang).</li>
+      <li><b>3-Punkte %</b>: Gänge mit genau 3 eigenen Punkten, geteilt durch alle Gänge.</li>
+    </ul>
+    <p>Ein Turnier zählt erst ab <b>4 Gefechten</b> in dieser Rangliste. Der <b>Score</b> ist die Summe der
+      Unbeschadet-Quoten der <b>besten 3 Turniere</b> eines Jahres (z. B. 87 + 43 + 32 = 162). Bei Gleichstand entscheidet
+      die Summe der Punkte-Quoten, dann die Summe der 3-Punkte-Quoten derselben Turniere; danach teilen sich Personen den Platz.
+      Wer weniger als 3 Turniere hat, bekommt die Summe der vorhandenen.</p>
+    <p>Zusätzlich zeigt die Tabelle die <b>Mittelwerte (Ø)</b> über alle Gänge des Jahres in dieser Rangliste, auch aus
+      Turnieren mit weniger als 4 Gefechten oder außerhalb der besten 3, sowie die Gefechtsbilanz <b>S / U / N</b>
+      (Siege, Unentschieden, Niederlagen). Ein Gefecht gewinnt, wer darin mehr unbeschadete Gänge hat, bei Gleichstand
+      mehr Punkte, dann mehr 3-Punkte-Treffer – wie in der Turniersoftware. Beides fließt nicht in den Score ein.</p>
+    <p>In der Tabelle steht der <b>aktuelle Verein</b> (vom zuletzt gefochtenen Event). Die aufgeklappte Zeile zeigt
+      als Vereinshistorie den Verein, für den die Person beim jeweiligen Event gemeldet war.</p>
+    <p>Wie sich ein Wert zusammensetzt, zeigt das <b>ⓘ</b> an der Spaltenüberschrift (antippen oder anklicken).</p>
+    <p>Ein Klick auf einen Namen öffnet das <b>Fechtprofil</b> mit allen Statistiken, ein Klick auf einen Verein die
+      <b>Vereinsübersicht</b>.</p>
+    <p>Der <b>Turnierplatz</b> gilt je Turnier: Das Finale entscheidet Platz 1 und 2, das Spiel um Platz 3
+      die Plätze 3 und 4; wer in einer früheren K.-o.-Runde ausscheidet, teilt sich den Platz. Alle anderen werden nach der
+      höchsten erreichten Runde und dort nach dem Ranking der Turniersoftware eingeordnet. Er wird aus den gespeicherten
+      Ergebnissen berechnet und fließt nicht in den Score ein.</p>
+    <p>Die <b>Ewige Liste</b> fasst alle Jahre zusammen. Ihr Score ist die Summe der Unbeschadet-Quoten der
+      <b>besten 5 Turniere</b>; sonst gelten dieselben Regeln. Alle Spalten lassen sich sortieren. Als Auswertung
+      lässt sich die Zahl der gewerteten Turniere ändern oder über alle vier Ranglisten zugleich werten; dann zählt jedes
+      Turnierergebnis einzeln (ohne Zusatzturniere).</p>
+    <p><b>Event- und Turnierseiten</b> zeigen je Turnier das Format, die vorgegebenen und gefochtenen Gänge, den K.-o.-Baum,
+      die Pools mit Platz im Pool und über „Stand“ den Zwischenstand nach Vorrunde und Champions-Pool. Die Farben markieren die
+      höchste erreichte Runde. <b>S / U / N</b> zählt Gefechte, <b>Clean S / N / Doppel</b> einzelne Gänge (nur selbst gepunktet /
+      selbst nicht gepunktet / beide gepunktet). Teams zählen nicht als Teilnehmende, ihre Gefechte und Gänge aber mit.</p>
+    <p><b>Vereine:</b> Wird für eine Person erstmals ein neuer Verein gemeldet, gilt diese Meldung ab dann, auch wenn eine
+      spätere Meldung wieder den alten Stand zeigt. Frühere Events bleiben beim damals gemeldeten Verein.</p>
+    <p>Die Kategorien Offen und Damen+ werden getrennt geführt. Karten (gelb, rot, schwarz) werden nur angezeigt und zählen nicht;
+      die Turniersoftware zählt sie je Person über das ganze Event, also über alle Turniere.
+      Zusatzturniere werden genauso gerechnet; ihr Platz ist mit <b>(ungerankt)</b> gekennzeichnet, weil sie nicht zur Liga-Wertung gehören. Die Ergebnisse sind so übernommen, wie sie in der
+      Turniersoftware gespeichert sind. Angezeigt wird mit einer Nachkommastelle, gerechnet wird exakt.</p>
+  </section>
+
+  <div class="legal">
+    <details id="impressum">
+      <summary>Impressum</summary>
+      <p><b>Schildwache Potsdam e.V.</b><br>c/o Stephan Eickelmann<br>Geschwister-Scholl-Str. 92<br>14471 Potsdam</p>
+      <p>E-Mail: <a href="mailto:events@schildwache-potsdam.de">events@schildwache-potsdam.de</a></p>
+      <p>Vertreten durch die einzeln vertretungsberechtigten Vorsitzenden Martin Höppner (Sport &amp; Bildung)
+        und Dr. Stephan Eickelmann (Organisation &amp; Finanzen).</p>
+      <p>Registereintrag: Amtsgericht Potsdam, VR 9530 P</p>
+      <p>Inhaltlich verantwortlich: Dr. Stephan Eickelmann, Anschrift wie oben.</p>
+      <p>Die Ranglisten werden nach bestem Wissen aus den gespeicherten Turnierdaten berechnet. Hinweise auf Fehler
+        bitte an <a href="mailto:events@schildwache-potsdam.de">events@schildwache-potsdam.de</a>. Vollständiges Impressum:
+        <a href="https://schildwache-potsdam.de/impressum">schildwache-potsdam.de/impressum</a></p>
+    </details>
+    <details id="datenschutz">
+      <summary>Datenschutz</summary>
+      <p>Diese Seite ist eine statische Datei. Sie setzt keine Cookies, nutzt keine Analyse- oder Trackingdienste und
+        lädt keine Inhalte von Dritten; Schriften und Logos werden mitgeliefert. Ansichts- und Spracheinstellung
+        werden nur in deinem eigenen Browser gespeichert.</p>
+      <p>Angezeigt werden Name, Verein und Turnierergebnisse der Teilnehmenden der Events der Torneo-di-Spada-Liga.
+        Je Person gibt es ein Profil, das diese Ergebnisse über alle Jahre zusammenfasst, mit Vereinshistorie,
+        Statistiken, Gegnerbilanz und allen einzelnen Gefechten. Je Verein gibt es eine Übersicht der Fechtenden
+        mit einfacher Statistik.
+        Wer hier nicht erscheinen möchte, schreibt an
+        <a href="mailto:events@schildwache-potsdam.de">events@schildwache-potsdam.de</a>.</p>
+      <p>Weitere Informationen: <a href="https://schildwache-potsdam.de/datenschutzhinweise">Datenschutzhinweise
+        des Schildwache Potsdam e.V.</a></p>
+    </details>
+  </div>
+</main>
+<footer class="site" id="foot"></footer>
+
+<script>
+const DATA = /*DATA*/null;
+/*I18N*/
+let storedLang = null;
+try { storedLang = localStorage.getItem('tds-lang'); } catch (e) {}
+const EN = (new URLSearchParams(location.search).get('lang') || storedLang) === 'en';
+const t = x => (EN && typeof x === 'string' && Object.hasOwn(EN_TEXT, x)) ? EN_TEXT[x] : x;
+const T = (de, en) => EN ? en : de;
+const $ = id => document.getElementById(id);
+const el = (tag, attrs = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === 'class') e.className = v; else if (k === 'text') e.textContent = t(v); else e.setAttribute(k, t(v));
+  }
+  for (const k of kids) if (k != null) e.append(t(k));
+  return e;
+};
+const words = x => EN ? x.replace('Seitschwert', 'Sidesword').replace('Offen', 'Open').replace('Damen+', 'Women+').replace('Begleitwaffe', 'Companion') : x;
+const label = key => words(key.startsWith('extra:') ? key.slice(6) : (DATA.labels[key] || key));
+// English: decimal point and "17–18 Jan 2026" (the data itself is prepared in German)
+if (EN) {
+  const MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+  const day = d => { const [dd, mm, yyyy] = d.split('.'); return [+dd, mm && MONTHS[mm - 1], yyyy].filter(Boolean).join(' '); };
+  const date = x => x.includes('–') ? x.split('–').map(day).join('–') : day(x);
+  const fix = o => { for (const k of ['score', 'sp', 'sh', 'au', 'ap', 'ah', 'u', 'p', 'h']) if (typeof o[k] === 'string') o[k] = o[k].replace(',', '.'); };
+  Object.values(DATA.jahre).forEach(lists => Object.values(lists).forEach(rows => rows.forEach(r => {
+    fix(r); r.turniere.forEach(x => { fix(x); x.datum = date(x.datum); });
+  })));
+  DATA.stand = date(DATA.stand);
+}
+const years = Object.keys(DATA.jahre).filter(y => y !== 'ewig').sort().reverse();
+const yearName = y => y === 'ewig' ? t('Ewige Liste') : y;
+const num = x => x == null ? -Infinity : parseFloat(String(x).replace(',', '.'));
+const td = (cls, text) => el('td', { class: cls, text: text ?? '–' });
+// info symbol: tap or click shows the explanation (works without a mouse); fixed position so tables do not clip it
+const pop = el('div', { id: 'pop', role: 'tooltip', hidden: '' });
+document.body.append(pop);
+let popFor = null;
+const closePop = () => { pop.hidden = true; if (popFor) popFor.setAttribute('aria-expanded', 'false'); popFor = null; };
+function info(name, text) {
+  if (!text) return null;
+  const b = el('button', { type: 'button', class: 'info', 'aria-label': T('Erklärung: ', 'Explanation: ') + t(name), 'aria-expanded': 'false', text: 'i' });
+  b.addEventListener('click', ev => {
+    ev.stopPropagation(); ev.preventDefault();
+    if (popFor === b) return closePop();
+    closePop(); popFor = b; b.setAttribute('aria-expanded', 'true');
+    pop.replaceChildren(el('b', { text: name }), el('div', { text })); pop.hidden = false;
+    const r = b.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight, vw = document.documentElement.clientWidth;
+    pop.style.left = Math.max(8, Math.min(r.left + r.width / 2 - w / 2, vw - w - 8)) + 'px';
+    pop.style.top = (r.bottom + 6 + h > innerHeight && r.top - h - 6 > 0 ? r.top - h - 6 : r.bottom + 6) + 'px';
+  });
+  return b;
+}
+document.addEventListener('click', ev => { if (!pop.contains(ev.target)) closePop(); });
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') closePop(); });
+addEventListener('scroll', closePop, true);
+addEventListener('resize', closePop);
+const thTip = (cls, text) => el('th', { class: cls, scope: 'col' }, text, info(text, DETAIL_TIPS[text]));
+const TIPS = {
+  tp: 'Platz in jedem Turnier des Jahres in dieser Rangliste, zeitlich geordnet. Sortiert wird nach dem besten Platz. Ohne Einfluss auf den Score.',
+  platz: 'Reihenfolge nach Score. Bei Gleichstand: Σ Punkte %, dann Σ 3-Punkte %. Ist alles gleich, wird der Platz geteilt.',
+  score: 'Summe der Unbeschadet-% der besten 3 Turniere mit mindestens 4 Gefechten (z. B. 87 + 43 + 32 = 162).',
+  gew: 'Turniere, die in den Score eingehen (höchstens 3), von allen Turnieren der Person in diesem Jahr und dieser Rangliste.',
+  sp: 'Summe der Punkte-% derselben Turniere wie beim Score. Punkte-% = eigene Punkte ÷ (3 × Gänge). Erster Entscheid bei Gleichstand.',
+  sh: 'Summe der 3-Punkte-% derselben Turniere wie beim Score. 3-Punkte-% = Gänge mit genau 3 eigenen Punkten ÷ Gänge. Zweiter Entscheid bei Gleichstand.',
+  gefechte: 'Alle Gefechte (Paarungen) des Jahres in dieser Rangliste.',
+  sun: 'S, U und N im Spaltenkopf sortieren einzeln. Gefechte: Siege / Unentschieden / Niederlagen. Es zählen im Gefecht: mehr unbeschadete Gänge, dann mehr Punkte, dann mehr 3-Punkte-Treffer. Ohne Einfluss auf den Score.',
+  clean: 'Gänge des Jahres in dieser Rangliste nach gespeicherten Punkten: Clean S = nur selbst gepunktet, Clean N = selbst nicht gepunktet (auch 0:0), Doppel = beide gepunktet (Doppeltreffer oder Nachschlag). Ohne Einfluss auf den Score.',
+  gaenge: 'Alle Waffengänge des Jahres in dieser Rangliste.',
+  au: 'Gänge, in denen der Gegner 0 Punkte bekam ÷ alle Gänge des Jahres (alle Turniere). Ohne Einfluss auf den Score.',
+  ap: 'Eigene Punkte ÷ (3 × alle Gänge des Jahres), über alle Turniere. Ohne Einfluss auf den Score.',
+  ah: 'Gänge mit genau 3 eigenen Punkten ÷ alle Gänge des Jahres, über alle Turniere. Ohne Einfluss auf den Score.',
+  karten: 'Gelbe, rote und schwarze Karten, je Event über alle Turniere gezählt. Ohne Einfluss auf die Wertung.',
+};
+const EWIG_TIPS = {
+  platz: 'Reihenfolge nach dem Score der ewigen Liste. Bei Gleichstand: Σ Punkte %, dann Σ 3-Punkte %. Ist alles gleich, wird der Platz geteilt.',
+  score: 'Summe der Unbeschadet-% der besten Turniere aus allen Jahren mit mindestens 4 Gefechten. Wie viele zählen, ist über der Tabelle einstellbar (Standard: 5).',
+  gew: 'Turniere, die in den Score eingehen, von allen Turnierergebnissen in dieser Auswahl.',
+  tp: 'Platz in jedem Turnier dieser Rangliste, zeitlich geordnet. Sortiert wird nach dem besten Platz.',
+  gefechte: 'Alle Gefechte (Paarungen) aus allen Jahren in dieser Rangliste.',
+  clean: 'Gänge aus allen Jahren in dieser Rangliste nach gespeicherten Punkten: Clean S = nur selbst gepunktet, Clean N = selbst nicht gepunktet (auch 0:0), Doppel = beide gepunktet (Doppeltreffer oder Nachschlag).',
+  gaenge: 'Alle Waffengänge aus allen Jahren in dieser Rangliste.',
+  au: 'Gänge, in denen der Gegner 0 Punkte bekam ÷ alle Gänge aus allen Jahren. Ohne Einfluss auf den Score.',
+  ap: 'Eigene Punkte ÷ (3 × alle Gänge aus allen Jahren). Ohne Einfluss auf den Score.',
+  ah: 'Gänge mit genau 3 eigenen Punkten ÷ alle Gänge aus allen Jahren. Ohne Einfluss auf den Score.',
+};
+// rank changes: only in the current season and the all-time list
+const hasTrend = () => !!DATA.neuestes && (state.year === 'ewig' || state.year === DATA.neuestes.saison);
+const trendNote = () => T(` Pfeile: Platz jetzt im Vergleich zum Stand ohne das neueste Event (${DATA.neuestes.name}, ${DATA.neuestes.datum}). ▲ / ▼ mit der Zahl der Plätze, = unverändert, „neu“ = vorher ohne Platz.`,
+  ` Arrows: current rank compared with the standing without the latest event (${DATA.neuestes.name}, ${DATA.neuestes.datum}). ▲ / ▼ with the number of places, = unchanged, “new” = not ranked before.`);
+const tipFor = id => ((state.year === 'ewig' && EWIG_TIPS[id]) || TIPS[id]) + (id === 'platz' && state.trend && hasTrend() ? trendNote() : '');
+function trendMark(r) {
+  if (!state.trend || !hasTrend() || r.platz == null) return null;
+  const d = r.vorher == null ? null : r.vorher - r.platz, n = Math.abs(d);
+  const [cls, text, words] = d === null ? ['new', T('neu', 'new'), T('Neu in der Rangliste', 'New in the ranking')]
+    : !d ? ['same', '=', T('Platz unverändert', 'Rank unchanged')]
+    : [d > 0 ? 'up' : 'down', `${d > 0 ? '▲' : '▼'} ${n}`,
+       T(`${d > 0 ? 'Aufgestiegen' : 'Abgestiegen'} um ${n} ${n === 1 ? 'Platz' : 'Plätze'} (vorher ${r.vorher})`,
+         `${d > 0 ? 'Up' : 'Down'} ${n} ${n === 1 ? 'place' : 'places'} (before: ${r.vorher})`)];
+  return el('span', { class: 'trend ' + cls, title: words, role: 'img', 'aria-label': words, text });
+}
+
+const DETAIL_TIPS = {
+  'Im Jahres-Score': 'Ob das Turnier zu den besten 3 gehört, die den Score dieses Jahres bilden.',
+  'Platz im Jahr': 'Platz in der Jahresrangliste dieser Turnierart.',
+  'Turnierplatz': 'Endplatz in diesem Turnier: zuerst Finale, Spiel um Platz 3 und K.-o.-Runden, sonst höchste erreichte Runde und deren Ranking.',
+  'Unbeschadet %': 'Gänge dieses Turniers, in denen der Gegner 0 Punkte bekam ÷ alle Gänge dieses Turniers.',
+  'Punkte %': 'Eigene Punkte ÷ (3 × Gänge dieses Turniers).',
+  '3-Punkte %': 'Gänge mit genau 3 eigenen Punkten ÷ Gänge dieses Turniers.',
+  'Gefechte': 'Gefechte (Paarungen) in diesem Turnier. Das Turnier zählt ab 4.',
+  'S / U / N': 'Gefechte: Siege / Unentschieden / Niederlagen.',
+  'Gänge': 'Waffengänge in diesem Turnier.',
+  'Clean S / N / Doppel': 'Gänge in diesem Turnier: nur selbst gepunktet / selbst nicht gepunktet (auch 0:0) / beide gepunktet (Doppeltreffer oder Nachschlag).',
+  'Verein': 'Verein, für den die Person bei diesem Event gemeldet war.',
+  'Karten': 'Karten der Person bei diesem Event, über alle Turniere.',
+};
+const PROFILE_TIPS = {
+    'Teilnehmende': 'Anzahl verschiedener Personen. Teams zählen nicht mit.',
+    'Unentschieden %': 'Unentschiedene Gefechte ÷ alle Gefechte des Vereins. So sind große und kleine Vereine vergleichbar.',
+    'Niederlagen %': 'Verlorene Gefechte ÷ alle Gefechte des Vereins. Siege %, Unentschieden % und Niederlagen % ergeben zusammen 100 % (bis auf Rundung).',
+    'Verein': 'Verein, für den die gezählten Ergebnisse gefochten wurden.',
+    'Podestplätze 1. / 2. / 3.': 'Anzahl erster, zweiter und dritter Turnierplätze. Sortiert wird zuerst nach ersten Plätzen.',
+    'Fechter:innen': 'Alle Personen, die bei mindestens einem Event für diesen Verein gemeldet waren. Anonyme sind nicht enthalten.',
+    'Kommentar': '„Doppelte Mitgliedschaft“: unter beiden Vereinen zugleich gemeldet oder als doppelt eingetragen. „Gewechselt zu“: beim letzten Event nur noch für einen anderen Verein gemeldet. Aus den Meldungen abgeleitet, keine Mitgliederliste.',
+    'Events': 'Anzahl der Events, bei denen die Person in mindestens einem Turnier gefochten hat.',
+    'Gefechte': 'Anzahl der Gefechte (Paarungen). Ein Gefecht besteht aus mehreren Waffengängen gegen dieselbe Person, typischerweise 3 bis 5, je nach Eventformat und Zusatzregeln teils auch mehr.',
+    'S / U / N': 'Siege / Unentschieden / Niederlagen nach Gefechten. Es zählen im Gefecht: mehr unbeschadete Gänge, dann mehr Punkte, dann mehr 3-Punkte-Treffer.',
+    'Siege %': 'Gewonnene Gefechte ÷ alle Gefechte. Unentschieden zählen nicht als Sieg.',
+    'Gänge': 'Anzahl der Waffengänge (kurz: Gänge).',
+    'Clean S / N / Doppel': 'Einzelne Gänge nach gespeicherten Punkten: Clean S = nur selbst gepunktet, Clean N = selbst nicht gepunktet (auch 0:0), Doppel = beide gepunktet (Doppeltreffer oder Nachschlag).',
+    'Ø Unbeschadet %': 'Gänge, in denen der Gegner 0 Punkte bekam ÷ alle Gänge (Survival Percentage).',
+    'Ø Punkte %': 'Eigene Punkte ÷ (3 × alle Gänge).',
+    'Ø 3-Punkte %': 'Gänge mit genau 3 eigenen Punkten ÷ alle Gänge.',
+    'Punkte : Gegenpunkte': 'Summe der eigenen Punkte und Summe der Punkte, die die Gegner in diesen Gängen bekamen.',
+    'Gänge mit Gegentreffer %': 'Gänge, in denen der Gegner Punkte bekam ÷ alle Gänge (ab dem 30.11.2026 auch 0:0-Gänge). Ergänzt „Unbeschadet %“ zu 100 %.',
+    'Beide gepunktet %': 'Gänge, in denen beide Seiten Punkte bekamen ÷ alle Gänge.',
+    'Turniersiege': 'Wie oft die Person in einem Turnier den 1. Platz belegt hat.',
+    'Verschiedene Gegner:innen': 'Anzahl verschiedener Personen, gegen die gefochten wurde. Anonyme werden nicht mitgezählt.',
+    'Karten': 'Gelbe, rote und schwarze Karten. Die Turniersoftware zählt sie je Event über alle Turniere. Ohne Einfluss auf die Wertung.',
+    'Nach Disziplin': 'Alle Werte getrennt nach Seitschwert und Rapier, jeweils einschließlich Damen+ und Zusatzturnieren.',
+    'Nach Turnier': 'Alle Werte je Turnierart (z. B. Seitschwert Offen) über alle Jahre.',
+    'Pool und Finalrunden': 'Aufteilung nach der Rundenart in der Turniersoftware. Eine in der Turniersoftware getrennt angelegte Champions- oder Finalrunde mit Pool zählt als Poolrunde desselben Turniers.',
+    'Verteilung der eigenen Punkte je Gang': 'In wie vielen Gängen die Person selbst 0, 1, 2 oder 3 Punkte bekam.',
+    'Turnierplatzierungen': 'Endplatz je Turnier: zuerst Finale, Spiel um Platz 3 und K.-o.-Runden, sonst höchste erreichte Runde und deren Ranking. Aus den gespeicherten Ergebnissen berechnet.',
+    'Platzierungen in den Jahresranglisten': 'Platz und Score in der Jahresrangliste je Turnierart. Score = Summe der Unbeschadet-% der besten 3 Turniere mit mindestens 4 Gefechten.',
+    'Bestes Turnier je Disziplin (ab 4 Gefechten, nach Unbeschadet %)': 'Das Turnier mit der höchsten Unbeschadet-Quote je Disziplin. Bei Gleichstand entscheidet die Punkte-Quote.',
+    'Verlauf nach Event und Jahr': 'Ein Punkt je Event und Disziplin, alle Turniere einer Disziplin zusammen, zeitlich geordnet. Die Events stehen in gleichem Abstand. Auch Turniere mit weniger als 4 Gefechten erscheinen.',
+    'Vereinshistorie': 'Verein, für den die Person beim jeweiligen Event gemeldet war.',
+    'Gegnerbilanz': 'Bilanz gegen jede Person über alle Jahre und Turniere, aus Sicht dieses Profils. Sortiert nach Zahl der Gefechte.',
+    'Alle Turnierergebnisse': 'Eine Zeile je Event und Turnier mit allen Quoten, Platz und Angabe, ob das Turnier in den Jahres-Score einging.',
+    'Eigene Punkte': 'Eigene Punkte (je Gang bzw. als Summe gegen diese Person).',
+    'Anteil %': 'Anteil dieser Gänge an allen Gängen.',
+    'Gegenpunkte': 'Summe der Punkte, die diese Person gegen das Profil erzielt hat.',
+    'Turnierplatz': 'Endplatz in diesem Turnier und Größe des Feldes.',
+    'Platz': 'Platz in der Jahresrangliste. „(ungerankt)“: Zusatzturnier außerhalb der Liga-Wertung.',
+    'Score': 'Summe der Unbeschadet-% der besten 3 Turniere des Jahres.',
+    'Gewertete Turniere': 'Turniere im Score, von allen Turnieren der Person in diesem Jahr und dieser Rangliste.',
+    'Unbeschadet %': 'Gänge, in denen der Gegner 0 Punkte bekam ÷ alle Gänge dieses Turniers.',
+    'Punkte %': 'Eigene Punkte ÷ (3 × Gänge dieses Turniers).',
+    '3-Punkte %': 'Gänge mit genau 3 eigenen Punkten ÷ Gänge dieses Turniers.',
+    'Runde': 'Rundenname laut Turniersoftware.',
+    'Ergebnis': 'Ausgang des Gefechts: mehr unbeschadete Gänge, dann mehr Punkte, dann mehr 3-Punkte-Treffer.',
+};
+// The same column means something else on event, location and club pages: those set tipContext.
+let tipContext = {};
+const tipOf = name => tipContext[name] || PROFILE_TIPS[name];
+const CONTEXT_TIPS = {
+  pool: {
+    'Poolplatz': T('Platz innerhalb dieses Pools nach dem Ranking der Turniersoftware.', 'Rank within this pool, by the ranking of the tournament software.'),
+    'Gefechte': T('Gefechte der Person in diesem Pool.', 'Fights of the person in this pool.'),
+    'Gänge': T('Waffengänge der Person in diesem Pool.', 'Exchanges of the person in this pool.'),
+    'S / U / N': T('Siege / Unentschieden / Niederlagen in diesem Pool, nach Gefechten.', 'Wins / draws / losses in this pool, by fights.'),
+  },
+  stand: {
+    'Pool': T('Pool in der Vorrunde; „→ Champions“: auch im Champions-Pool gefochten.', 'Pool in the preliminary round; “→ champions”: also fenced in the champions pool.'),
+    'Zwischenplatz': T('Platz zu diesem Zeitpunkt des Turniers nach dem Ranking der Turniersoftware.', 'Rank at this point of the tournament, by the ranking of the tournament software.'),
+    'Erreicht': T('Höchste im Turnier erreichte Runde (auch nach diesem Zwischenstand).', 'Highest stage reached in the tournament (including after this standing).'),
+    'Endplatz': T('Platz im Endstand des Turniers.', 'Place in the final standing of the tournament.'),
+    'Gefechte': T('Gefechte der Person in den gewählten Phasen.', 'Fights of the person in the chosen stages.'),
+    'Gänge': T('Waffengänge der Person in den gewählten Phasen.', 'Exchanges of the person in the chosen stages.'),
+    'S / U / N': T('Siege / Unentschieden / Niederlagen nach Gefechten in den gewählten Phasen.', 'Wins / draws / losses by fights in the chosen stages.'),
+  },
+  format: {
+    'Gefechte': T('Zahl der Gefechte (Paarungen) in dieser Phase.', 'Number of fights (pairings) in this stage.'),
+    'Gänge vorgegeben': T('In der Turniersoftware für diese Phase eingestellte Zahl der Waffengänge je Gefecht.', 'Number of exchanges per fight set in the tournament software for this stage.'),
+    'Gänge gefochten': T('Gefochtene Waffengänge je Gefecht; bei Unterschieden häufigste Zahl und Spanne, dazu die Zahl der Gefechte mit mehr oder weniger Gängen als vorgegeben.', 'Exchanges fought per fight; if they differ, the most frequent number and range, plus the number of fights with more or fewer exchanges than set.'),
+  },
+  tournamentList: {
+    'Teilnehmende': T('Anzahl der Personen in diesem Turnier.', 'Number of people in this tournament.'),
+    'Teams': T('Anzahl der Teams in diesem Turnier.', 'Number of teams in this tournament.'),
+    'Gefechte': T('Alle Gefechte (Paarungen) dieses Turniers.', 'All fights (pairings) of this tournament.'),
+    'Gänge': T('Alle Waffengänge dieses Turniers.', 'All exchanges (bouts) of this tournament.'),
+  },
+  eventList: {
+    'Turniere': T('Turniere, die bei diesem Event ausgetragen wurden.', 'Tournaments held at this event.'),
+    'Teilnehmende': T('Anzahl verschiedener Personen beim jeweiligen Event, über alle seine Turniere. Teams zählen nicht mit.', 'Number of different people at each event, across all its tournaments. Teams are not counted.'),
+  },
+  event: {
+    'Pool': T('Pool in der Vorrunde (A, B, … nach dem besten Platz im Pool); „→ Champions“: auch im Champions-Pool gefochten. Die Pooltabellen stehen unter der Tabelle.', 'Pool in the preliminary round (A, B, … by the best rank in the pool); “→ champions”: also fenced in the champions pool. Pool tables are below the table.'),
+    'Erreicht': T('Höchste erreichte Runde. Die Zeilen sind je Runde farbig markiert (Legende über der Tabelle), auch nach dem Umsortieren. Wer nur in der Vorrunde war, ist nicht markiert; grau: qualifiziert, aber nicht weiter angetreten.', 'Highest stage reached. Rows are highlighted per stage (legend above the table), also after re-sorting. Those who only fenced the preliminary round are not highlighted; grey: qualified but did not continue.'),
+    'Verein': T('Verein, für den die Person bei diesem Event gemeldet war.', 'Club the person was registered for at this event.'),
+    'Teilnehmende': T('Anzahl verschiedener Personen bei diesem Event, über alle seine Turniere. Teams zählen nicht mit.', 'Number of different people at this event, across all its tournaments. Teams are not counted.'),
+    'Teams': T('Anzahl der Teams in den Teamturnieren dieses Events.', 'Number of teams in the team tournaments of this event.'),
+    'Gefechte': T('Oben: alle Gefechte dieses Events. In den Tabellen: Gefechte der Person in diesem Turnier.', 'Top: all fights of this event. In the tables: fights of the person in this tournament.'),
+    'Gänge': T('Oben: alle Waffengänge dieses Events. In den Tabellen: Gänge der Person in diesem Turnier.', 'Top: all exchanges of this event. In the tables: exchanges of the person in this tournament.'),
+    'S / U / N': T('Siege / Unentschieden / Niederlagen der Person in diesem Turnier, nach Gefechten.', 'Wins / draws / losses by fights of the person in this tournament.'),
+    'Karten': T('Karten der Person bei diesem Event, über alle seine Turniere.', 'Cards of the person at this event, across all its tournaments.'),
+  },
+  locationList: {
+    'Events': T('Anzahl der Events an diesem Standort.', 'Number of events at this location.'),
+    'Teilnehmende': T('Anzahl verschiedener Personen an diesem Standort, über alle seine Events. Teams zählen nicht mit.', 'Number of different people at this location, across all its events. Teams are not counted.'),
+    'Teams': T('Anzahl verschiedener Teams in den Teamturnieren an diesem Standort.', 'Number of different teams in the team tournaments at this location.'),
+    'Gefechte': T('Alle Gefechte aller Events an diesem Standort, auch die der Teamturniere.', 'All fights of all events at this location, including team tournaments.'),
+    'Gänge': T('Alle Waffengänge aller Events an diesem Standort.', 'All exchanges of all events at this location.'),
+  },
+  locationEvents: {
+    'Teilnehmende': T('Anzahl verschiedener Personen beim jeweiligen Event. Teams zählen nicht mit.', 'Number of different people at each event. Teams are not counted.'),
+  },
+  locationFencers: {
+    'Events': T('Anzahl der Events an diesem Standort, bei denen die Person gefochten hat.', 'Number of events at this location at which the person fenced.'),
+    'Gefechte': T('Gefechte der Person an diesem Standort.', 'Fights of the person at this location.'),
+    'S / U / N': T('Siege / Unentschieden / Niederlagen der Person an diesem Standort, nach Gefechten.', 'Wins / draws / losses by fights of the person at this location.'),
+    'Siege %': T('Gewonnene Gefechte ÷ alle Gefechte der Person an diesem Standort.', 'Fights won ÷ all fights of the person at this location.'),
+    'Ø Unbeschadet %': T('Gänge, in denen der Gegner 0 Punkte bekam ÷ alle Gänge der Person an diesem Standort.', 'Exchanges in which the opponent scored 0 ÷ all exchanges of the person at this location.'),
+    'Podestplätze 1. / 2. / 3.': T('Erste, zweite und dritte Turnierplätze der Person an diesem Standort.', '1st, 2nd and 3rd tournament places of the person at this location.'),
+  },
+  locationTeams: {
+    'Gefechte': T('Gefechte des Teams in diesem Turnier.', 'Fights of the team in this tournament.'),
+    'S / U / N': T('Siege / Unentschieden / Niederlagen des Teams, nach Gefechten.', 'Wins / draws / losses by fights of the team.'),
+    'Turnierplatz': T('Endplatz des Teams und Zahl der Teams.', 'Final place of the team and number of teams.'),
+  },
+  club: {
+    'Events': T('Anzahl der Events, bei denen jemand für diesen Verein gemeldet war.', 'Number of events at which someone was registered for this club.'),
+    'Gefechte': T('Alle Gefechte, die für diesen Verein gefochten wurden.', 'All fights fenced for this club.'),
+    'Podestplätze 1. / 2. / 3.': T('Erste, zweite und dritte Turnierplätze für diesen Verein.', '1st, 2nd and 3rd tournament places for this club.'),
+  },
+  clubMembers: {
+    'Events': T('Anzahl der Events, bei denen die Person für diesen Verein gemeldet war.', 'Number of events at which the person was registered for this club.'),
+    'Gefechte': T('Gefechte der Person für diesen Verein.', 'Fights of the person for this club.'),
+    'S / U / N': T('Siege / Unentschieden / Niederlagen der Person für diesen Verein, nach Gefechten.', 'Wins / draws / losses by fights of the person for this club.'),
+    'Siege %': T('Gewonnene Gefechte ÷ alle Gefechte der Person für diesen Verein.', 'Fights won ÷ all fights of the person for this club.'),
+    'Ø Unbeschadet %': T('Gänge, in denen der Gegner 0 Punkte bekam ÷ alle Gänge der Person für diesen Verein.', 'Exchanges in which the opponent scored 0 ÷ all exchanges of the person for this club.'),
+    'Podestplätze 1. / 2. / 3.': T('Erste, zweite und dritte Turnierplätze der Person für diesen Verein.', '1st, 2nd and 3rd tournament places of the person for this club.'),
+  },
+  clubRanking: {
+    'Platz': T('Platz im Vereinsranking. Voraussetzung in dieser Auswahl (eines genügt): mehr als 1 Person, mehr als 1 Event oder mehr als 25 Gefechte.', 'Rank in the club ranking. Required in this selection (one is enough): more than 1 person, more than 1 event or more than 25 fights.'),
+    'Events': T('Anzahl der Events in dieser Auswahl, bei denen jemand für den Verein gemeldet war.', 'Number of events in this selection at which someone was registered for the club.'),
+    'Gefechte': T('Alle Gefechte, die in dieser Auswahl für den Verein gefochten wurden.', 'All fights fenced for the club in this selection.'),
+    'Fechter:innen': T('Personen, die in dieser Auswahl für den Verein gefochten haben. Anonyme sind nicht enthalten.', 'People who fenced for the club in this selection. Anonymous fencers are not included.'),
+    'Podestplätze 1. / 2. / 3.': T('Erste, zweite und dritte Turnierplätze für den Verein in dieser Auswahl.', '1st, 2nd and 3rd tournament places for the club in this selection.'),
+  },
+};
+if (EN) { Object.assign(TIPS, EN_TIPS.tips); Object.assign(EWIG_TIPS, EN_TIPS.ewig); Object.assign(DETAIL_TIPS, EN_TIPS.detail); Object.assign(PROFILE_TIPS, EN_TIPS.profile); }
+// every S / U / N explanation gets the same note on what wins, draws and losses cover
+const SUN_NOTE = T(' Siege und Niederlagen enthalten auch Gefechte, die erst nach Punkten oder 3-Punkte-Treffern entschieden wurden. „Unentschieden“ meint nur ein in allen drei Werten gleiches Gefecht, nicht die einzelnen Doppeltreffer- oder Nachschlag-Gänge; diese zeigt „Clean S / N / Doppel“.',
+  ' Wins and losses include fights decided only by points or 3-pointers. “Draw” only means a fight that is level on all three values, not the single double-hit or afterblow exchanges; those are shown by “Clean W / L / Double”.');
+const SUN_FIRST = T('Zählt Gefechte (Paarungen), nicht einzelne Gänge. ', 'Counts fights (pairings), not single exchanges. ');
+for (const [tips, key] of [[TIPS, 'sun'], [DETAIL_TIPS, 'S / U / N'], [PROFILE_TIPS, 'S / U / N'], ...Object.values(CONTEXT_TIPS).map(c => [c, 'S / U / N'])])
+  if (tips[key]) tips[key] = SUN_FIRST + tips[key] + SUN_NOTE;
+// the clean / double view counts exchanges: say so first, so it is not read as fights
+const CLEAN_FIRST = T('Zählt einzelne Gänge, nicht Gefechte; zusammen ergeben die drei Zahlen die Zahl der Gänge. ',
+  'Counts single exchanges, not fights; the three numbers add up to the number of exchanges. ');
+for (const [tips, key] of [[TIPS, 'clean'], [EWIG_TIPS, 'clean'], [DETAIL_TIPS, 'Clean S / N / Doppel'], [PROFILE_TIPS, 'Clean S / N / Doppel']])
+  if (tips[key]) tips[key] = CLEAN_FIRST + tips[key];
+const SUN = ['Siege', 'Unentschieden', 'Niederlagen'].map((name, i) => ({
+  id: 'sun' + i, parent: 'sun', n: 1, t: 'SUN'[i], name, v: r => Number(r.sun.split(' / ')[i]) }));
+const CLEAN = [['S', 'Clean gewonnene Gänge'], ['N', 'Clean verlorene Gänge'], ['Doppel', 'Doppel-Gänge']].map(([label, name], i) => ({
+  id: 'clean' + i, parent: 'clean', n: 1, t: label, name, v: r => Number(r.clean.split(' / ')[i]) }));
+const SPLIT_COLS = { sun: SUN, clean: CLEAN };
+const COLS = [
+  { id: 'platz', t: 'Platz', n: 1, base: 1, v: r => -(r.platz ?? 1e9), cell: r => el('td', { class: 'n' }, placeText(state.key, r.platz), trendMark(r)) },
+  { id: 'name', t: 'Name', base: 1, v: r => r.name.toLocaleLowerCase('de') },
+  { id: 'verein', t: 'Verein', base: 1, v: r => r.verein.toLocaleLowerCase('de'), cell: r => el('td', { class: 'verein' }, clubLink(r.verein)) },
+  { id: 'score', t: 'Score', n: 1, base: 1, v: r => num(r.score), cell: r => td('n score', r.score) },
+  { id: 'gew', t: 'Gewertete Turniere', n: 1, base: 1, v: r => r.gew * 100 + r.turniere.length, cell: r => td('n', `${r.gew} ${T('von', 'of')} ${r.turniere.length}`) },
+  { id: 'tp', t: 'Turnierplätze', n: 1, v: r => -Math.min(1e9, ...r.turniere.map(t => t.platz || 1e9)),
+    cell: r => el('td', { class: 'n places', text: chrono(r.turniere).map(t => t.platz ? placeNo(t.platz) : '–').join(' · '),
+      title: chrono(r.turniere).map(t => `${t.name}: ${tPlace(t)}`).join('\n') }) },
+  { id: 'sp', t: 'Σ Punkte %', n: 1, v: r => num(r.sp), cell: r => td('n', r.sp) },
+  { id: 'sh', t: 'Σ 3-Punkte %', n: 1, v: r => num(r.sh), cell: r => td('n', r.sh) },
+  { id: 'au', t: 'Ø Unbeschadet %', n: 1, v: r => num(r.au), cell: r => td('n', r.au) },
+  { id: 'ap', t: 'Ø Punkte %', n: 1, v: r => num(r.ap), cell: r => td('n', r.ap) },
+  { id: 'ah', t: 'Ø 3-Punkte %', n: 1, v: r => num(r.ah), cell: r => td('n', r.ah) },
+  { id: 'gefechte', t: 'Gefechte', n: 1, v: r => r.gefechte, cell: r => td('n', r.gefechte) },
+  { id: 'sun', t: 'S / U / N', n: 1, v: r => { const [w, d, l] = r.sun.split(' / ').map(Number); return w * 1e4 + d * 100 - l; }, cell: r => td('n', r.sun) },
+  { id: 'clean', t: 'Clean S / N / Doppel', n: 1, v: r => { const [w, l, d] = r.clean.split(' / ').map(Number); return w * 1e8 - l * 1e4 + d; }, cell: r => td('n', r.clean) },
+  { id: 'gaenge', t: 'Gänge', n: 1, v: r => r.gaenge, cell: r => td('n', r.gaenge) },
+  { id: 'karten', t: 'Karten', n: 1, v: r => r.karten[0] + r.karten[1] * 10 + r.karten[2] * 100, cell: r => el('td', {}, cards(r.karten)) },
+];
+let prefs = {};
+try { prefs = JSON.parse(localStorage.getItem('tds-rangliste') || '{}'); } catch (e) {}
+const save = () => { try { localStorage.setItem('tds-rangliste', JSON.stringify({ view: state.view, show: state.show, trend: state.trend })); } catch (e) {} };
+let state = { year: years[0], key: null, view: prefs.view || 'einfach', show: prefs.show || {}, trend: prefs.trend !== false, sort: null };
+let keepAnchor = ['impressum', 'datenschutz'].includes(location.hash.slice(1));
+
+function cards(k) {
+  if (!k.some(Boolean)) return el('span', { class: 'none', text: '–' });
+  const box = el('span', { class: 'cards', title: T(`gelb ${k[0]}, rot ${k[1]}, schwarz ${k[2]}`, `yellow ${k[0]}, red ${k[1]}, black ${k[2]}`) });
+  [['y', k[0]], ['r', k[1]], ['b', k[2]]].forEach(([c, n]) => { if (n) box.append(el('span', { class: 'card ' + c, text: n })); });
+  return box;
+}
+
+function segButtons(box, items, current, onPick) {
+  box.replaceChildren(...items.map(([val, text]) => {
+    const b = el('button', { type: 'button', 'aria-pressed': String(val === current), text });
+    b.addEventListener('click', () => onPick(val));
+    return b;
+  }));
+}
+
+function render() {
+  const lists = DATA.jahre[state.year];
+  const main = Object.keys(DATA.labels).filter(k => lists[k]);
+  const extra = Object.keys(lists).filter(k => k.startsWith('extra:')).sort();
+  if (!lists[state.key]) state.key = main[0] || extra[0];
+  segButtons($('years'), [...years, 'ewig'].filter(y => DATA.jahre[y]).map(y => [y, yearName(y)]), state.year, y => { state.year = y; render(); });
+  segButtons($('lists'), Object.keys(DATA.labels).filter(k => lists[k]).map(k => [k, label(k)]), state.key, k => { state.key = k; state.sort = null; render(); });
+  const isEwig = state.year === 'ewig', overAll = isEwig && ewig.mode === 'alle';
+  $('modeRow').hidden = $('nRow').hidden = !isEwig;
+  $('listsRow').hidden = overAll;
+  $('extrasRow').hidden = !extra.length || overAll;
+  segButtons($('mode'), [['disziplin', 'Je Rangliste'], ['alle', 'Alle vier zusammen']], ewig.mode, v => { ewig.mode = v; state.sort = null; render(); });
+  $('ewigN').replaceChildren(...[1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 15, 0].map(n => el('option', { value: n, text: n ? T(`beste ${n}`, `best ${n}`) : 'alle Turniere' })));
+  $('ewigN').value = ewig.n;
+  $('ewigN').onchange = () => { ewig.n = Number($('ewigN').value); state.sort = null; render(); };
+  segButtons($('extras'), extra.map(k => [k, label(k)]), state.key, k => { state.key = k; state.sort = null; render(); });
+  segButtons($('view'), [['einfach', 'Einfach'], ['erweitert', 'Erweitert']], state.view, v => { state.view = v; save(); render(); });
+  if (!keepAnchor) history.replaceState(null, '', '#' + encodeURIComponent(state.year + '/' + state.key));
+  keepAnchor = false;
+
+  const rows = isEwig ? ewigRows(state.key) : lists[state.key], isExtra = !overAll && state.key.startsWith('extra:');
+  const weapon = !overAll && /^(rapier|extra:rapier)/i.test(state.key) ? 'rapier' : 'seitschwert';
+  document.querySelectorAll('img[data-weapon]').forEach(i => { i.hidden = i.dataset.weapon !== weapon; });
+  $('title').replaceChildren(document.createTextNode(`${yearName(state.year)} · ${overAll ? t('Alle vier Ranglisten') : label(state.key)}`));
+  if (isExtra) $('title').append(el('span', { class: 'badge', text: 'ungerankt' }));
+  const turniere = new Map();
+  rows.forEach(r => r.turniere.forEach(x => turniere.set(x.name, x)));
+  $('meta').textContent = T(`${rows.length} ${!overAll && isTeam(state.key) ? 'Teams' : 'Personen'} · ${turniere.size} Event${turniere.size === 1 ? '' : 's'}: `,
+    `${rows.length} ${!overAll && isTeam(state.key) ? 'teams' : 'fencers'} · ${turniere.size} event${turniere.size === 1 ? '' : 's'}: `);
+  $('meta').append(...[...turniere.values()].sort((a, b) => a.iso.localeCompare(b.iso)).flatMap((x, i) => [i ? ', ' : '', eventLink(x.tref, x.name)]));
+
+  const vis = c => (c.base || (state.view === 'erweitert' && state.show[c.id] !== false));
+  const cols = COLS.filter(vis);
+  if (state.sort && !cols.some(c => c.id === state.sort.id || (SPLIT_COLS[c.id] || []).some(x => x.id === state.sort.id))) state.sort = null;
+  $('colsRow').hidden = state.view !== 'erweitert';
+  $('trendRow').hidden = !hasTrend();
+  $('trend').checked = state.trend;
+  $('trend').onchange = () => { state.trend = $('trend').checked; save(); render(); };
+  $('cols').replaceChildren(...COLS.filter(c => !c.base).map(c => {
+    const cb = el('input', { type: 'checkbox' }); cb.checked = state.show[c.id] !== false;
+    cb.addEventListener('change', () => { state.show[c.id] = cb.checked; save(); render(); });
+    return el('span', { class: 'pick' }, el('label', { class: 'ca-check' }, cb, c.t), info(c.t, tipFor(c.id)));
+  }));
+  const sortButton = c => {
+    const on = state.sort && state.sort.id === c.id;
+    const b = el('button', { type: 'button', class: 'sort', text: t(c.t) + (on ? (state.sort.dir > 0 ? ' ▲' : ' ▼') : '') });
+    if (c.name) {
+      b.title = T('Nach ' + c.name + ' sortieren', 'Sort by ' + t(c.name).toLowerCase());
+      b.setAttribute('aria-label', b.title);
+    }
+    b.addEventListener('click', () => {
+      state.sort = c.id === 'platz' ? null : { id: c.id, dir: on ? -state.sort.dir : (c.n ? -1 : 1) }; render();
+    });
+    return b;
+  };
+  $('head').replaceChildren(...cols.map(c => {
+    const parts = SPLIT_COLS[c.id] || [c];
+    const active = parts.find(x => state.sort && state.sort.id === x.id);
+    const buttons = parts.flatMap((x, i) => i ? [' / ', sortButton(x)] : [sortButton(x)]);
+    return el('th', { class: c.n ? 'n' : '', scope: 'col', 'aria-sort': active ? (state.sort.dir > 0 ? 'ascending' : 'descending') : 'none' },
+      c.id === 'clean' ? 'Clean ' : null, ...buttons, info(c.t, tipFor(c.id)));
+  }));
+  const shown = rows.slice();
+  if (state.sort) {
+    const c = [...COLS, ...SUN, ...CLEAN].find(x => x.id === state.sort.id), d = state.sort.dir;
+    shown.sort((a, b) => { const x = c.v(a), y = c.v(b);
+      return (x < y ? -1 : x > y ? 1 : 0) * d || (a.platz ?? 1e9) - (b.platz ?? 1e9); });
+  }
+  const body = $('body'); body.replaceChildren();
+  const expand = state.view === 'erweitert';
+  shown.forEach(r => {
+    const btn = el('button', { class: 'who toggle', type: 'button', 'aria-expanded': 'false', 'aria-label': T('Turniere von ' + r.name + ' anzeigen', 'Show tournaments of ' + r.name) });
+    const tr = el('tr', { class: expand ? 'row' : '', 'aria-expanded': 'false' },
+      ...cols.map(c => c.id === 'name' ? el('td', {}, expand ? btn : '', personLink(r.name)) : c.cell(r)));
+    body.append(tr);
+    if (!expand) return;
+    const detail = el('tr', { class: 'detail', hidden: '' }, el('td', { colspan: cols.length }, detailTable(r)));
+    tr.addEventListener('click', () => {
+      const open = tr.getAttribute('aria-expanded') !== 'true';
+      tr.setAttribute('aria-expanded', open); btn.setAttribute('aria-expanded', open); detail.hidden = !open;
+    });
+    body.append(detail);
+  });
+}
+
+const STATUS = { zaehlt: 'zählt', gestrichen: 'nicht unter den besten 3', unter4: 'unter 4 Gefechten – zählt nicht' };
+function detailTable(r) {
+  const head = el('tr', {}, ...['Event', 'Datum', 'Verein', 'Turnierplatz', 'Unbeschadet %', 'Punkte %', '3-Punkte %', 'Gefechte', 'S / U / N', 'Clean S / N / Doppel', 'Gänge', 'Karten', '']
+    .map((t, i) => thTip(i >= 3 && i <= 10 ? 'n' : '', t)));
+  const trs = r.turniere.map(t => el('tr', {},
+    el('td', {}, eventLink(t.tref, t.name), t.disz ? ' · ' + label(t.disz) : ''), el('td', { text: t.datum }), el('td', {}, clubLink(t.verein)), el('td', { class: 'n score', text: tPlace(t) }),
+    el('td', { class: 'n', text: t.u }), el('td', { class: 'n', text: t.p }), el('td', { class: 'n', text: t.h }),
+    el('td', { class: 'n', text: t.gefechte }), el('td', { class: 'n', text: t.sun }), el('td', { class: 'n', text: t.clean }), el('td', { class: 'n', text: t.gaenge }), el('td', {}, cards(t.karten)),
+    el('td', {}, el('span', { class: 'st ' + t.status, text: state.year === 'ewig' && t.status === 'gestrichen' ? T(`nicht unter den besten ${ewig.n}`, `not in the best ${ewig.n}`) : STATUS[t.status] }))));
+  return makeSortable(el('div', { class: 'detail' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...trs))));
+}
+
+const fold = s => s.toLowerCase().replace(/ß/g, 'ss').replace(/ø/g, 'o').replace(/æ/g, 'ae').replace(/ł/g, 'l')
+  .normalize('NFD').replace(/[̀-ͯ]/g, '');
+// one record per person, tournament and ranking; anonymised entries are not searchable
+const PEOPLE = new Map();
+for (const [year, lists] of Object.entries(DATA.jahre).filter(([y]) => y !== 'ewig')) for (const [key, rows] of Object.entries(lists)) for (const r of rows) {
+  if (r.name === 'Anonymous') continue;
+  if (!PEOPLE.has(r.name)) PEOPLE.set(r.name, []);
+  r.turniere.forEach(t => PEOPLE.get(r.name).push({ year, key, r, t }));
+}
+const MAX_HITS = 10;
+function resultsTable(recs) {
+  const heads = ['Datum', 'Event', 'Turnier', 'Verein', 'Turnierplatz', 'Unbeschadet %', 'Punkte %', '3-Punkte %', 'Gefechte', 'S / U / N', 'Clean S / N / Doppel', 'Gänge', 'Karten', 'Im Jahres-Score', 'Platz im Jahr'];
+  const head = el('tr', {}, ...heads.map((h, i) => thTip((i >= 4 && i <= 11) || i === 14 ? 'n' : '', h)));
+  const trs = recs.map(({ year, key, r, t }) => el('tr', {},
+    td('', t.datum), el('td', {}, eventLink(t.tref, t.name)), td('', label(key)), el('td', {}, clubLink(t.verein)), td('n score', tPlace(t)),
+    td('n score', t.u), td('n', t.p), td('n', t.h), td('n', t.gefechte), td('n', t.sun), td('n', t.clean), td('n', t.gaenge),
+    el('td', {}, cards(t.karten)), el('td', {}, el('span', { class: 'st ' + t.status, text: STATUS[t.status] })),
+    td('n', placeText(key, r.platz))));
+  return makeSortable(el('div', { class: 'wrap' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...trs))));
+}
+function renderSearch() {
+  const words = fold($('q').value).split(/\s+/).filter(Boolean);
+  const active = words.join('').length >= 2;
+  ['title', 'meta', 'rankwrap'].forEach(id => { $(id).hidden = active; });
+  const box = $('found'); box.hidden = !active; box.replaceChildren();
+  if (!active) return;
+  const hits = [...PEOPLE.keys()].filter(n => words.every(w => fold(n).includes(w))).sort((a, b) => a.localeCompare(b, 'de'));
+  box.append(el('p', { class: 'meta', text: !hits.length ? 'Kein Name gefunden.'
+    : hits.length > MAX_HITS ? T(`${hits.length} Namen gefunden, angezeigt werden die ersten ${MAX_HITS}. Bitte genauer suchen.`,
+      `${hits.length} names found, showing the first ${MAX_HITS}. Please narrow your search.`)
+    : T(`${hits.length} Name${hits.length === 1 ? '' : 'n'} gefunden.`, `${hits.length} name${hits.length === 1 ? '' : 's'} found.`) }));
+  hits.slice(0, MAX_HITS).forEach(name => {
+    const recs = PEOPLE.get(name).slice().sort((a, b) => b.t.iso.localeCompare(a.t.iso) || label(a.key).localeCompare(label(b.key), 'de'));
+    box.append(el('h2', {}, personLink(name), ' ', el('a', { class: 'badge', href: profileHash(name), text: 'zum Profil' })), resultsTable(recs));
+  });
+}
+$('q').addEventListener('input', renderSearch);
+// choosing a year or ranking leaves the search
+['years', 'lists', 'extras'].forEach(id => $(id).addEventListener('click', () => { $('q').value = ''; renderSearch(); }, true));
+
+// footer links and #impressum / #datenschutz addresses open the collapsed block
+function openLegal() {
+  const d = ['impressum', 'datenschutz'].includes(location.hash.slice(1)) && $(location.hash.slice(1));
+  if (d) { d.open = true; d.scrollIntoView(); }
+}
+addEventListener('hashchange', openLegal);
+$('foot').addEventListener('click', ev => { if (ev.target.hash) setTimeout(openLegal); });
+
+// ---------- fighter profiles (#fechter/<name>) ----------
+// team tournaments (build.py uses the same rule): their entries are teams, not people
+const isTeam = key => key.startsWith('extra:') && key.endsWith(' Team');
+function placeText(key, platz) {
+  return platz == null ? '–' : key.startsWith('extra:') ? `${platz} (${t('ungerankt')})` : String(platz);
+}
+const ordinal = n => n + (['th', 'st', 'nd', 'rd'][(n % 100 - n % 10 !== 10) && n % 10 < 4 ? n % 10 : 0]);
+const placeNo = n => EN ? ordinal(n) : n + '.';
+const tPlace = x => x.platz ? `${placeNo(x.platz)} ${T('von', 'of')} ${x.feld}` : '–';
+const chrono = list => list.slice().sort((a, b) => a.iso.localeCompare(b.iso));
+function profileHash(name) { return '#fechter/' + encodeURIComponent(name); }
+function personLink(name) {
+  if (name === 'Anonymous') return document.createTextNode(name);
+  const a = el('a', { class: 'who-link', href: profileHash(name), text: name });
+  a.addEventListener('click', ev => ev.stopPropagation());
+  return a;
+}
+const weaponOf = key => /^(rapier|extra:rapier)/i.test(key) ? 'Rapier' : 'Seitschwert';
+const rate = (a, b) => b ? (Math.round(a * 1000 / b) / 10).toFixed(1).replace('.', T(',', '.')) : '–';
+// a 0:0 bout counts as unharmed for both at events before DATA.nullNull, as the software rated it
+const isUnharmed = (m, o, iso) => o === 0 && (m > 0 || (iso || '') < DATA.nullNull);
+const cleanText = s => `${s.cw} / ${s.cl} / ${s.dbl}`;
+const newStats = () => ({ cw: 0, cl: 0, f: 0, w: 0, d: 0, l: 0, n: 0, u: 0, p: 0, h: 0, op: 0, hit: 0, dbl: 0, own: [0, 0, 0, 0] });
+function addFight(s, x) {
+  s.f++; s[x.res > 0 ? 'w' : x.res < 0 ? 'l' : 'd']++;
+  x.bouts.forEach(([m, o]) => { const u = isUnharmed(m, o, x.t.iso); s.n++; s.u += u; s.hit += !u; s.dbl += m > 0 && o > 0; s.cw += m > 0 && o === 0; s.cl += m === 0; s.p += m; s.op += o; s.h += m === 3; s.own[m]++; });
+}
+const statsOf = list => list.reduce((s, x) => (addFight(s, x), s), newStats());
+const groupBy = (list, fn) => list.reduce((m, x) => { const k = fn(x); if (!m.has(k)) m.set(k, []); m.get(k).push(x); return m; }, new Map());
+function fightsOf(name, recs) {
+  const dates = new Map(recs.map(x => [x.t.tref, x.t]));
+  const out = [];
+  for (const [tref, key, round, a, b, pts] of DATA.gefechte) {
+    if (a !== name && b !== name) continue;
+    const first = a === name, bouts = [], me = [0, 0, 0], opp = [0, 0, 0];
+    const t = dates.get(tref) || { name: tref, datum: '', iso: '' };
+    for (let i = 0; i < pts.length; i += 2) {
+      const m = pts[first ? i : i + 1], o = pts[first ? i + 1 : i];
+      bouts.push([m, o]);
+      me[0] += isUnharmed(m, o, t.iso); me[1] += m; me[2] += m === 3; opp[0] += isUnharmed(o, m, t.iso); opp[1] += o; opp[2] += o === 3;
+    }
+    let res = 0;
+    for (let i = 0; i < 3 && !res; i++) res = Math.sign(me[i] - opp[i]);
+    out.push({ t, key, round, opp: first ? b : a, bouts, res });
+  }
+  return out.sort((x, y) => y.t.iso.localeCompare(x.t.iso));
+}
+function simpleTable(heads, rows, numFrom = 1) {
+  return sortableLater(el('div', { class: 'wrap' }, el('table', {},
+    el('thead', {}, el('tr', {}, ...heads.map((h, i) => el('th', { class: i >= numFrom ? 'n' : '', scope: 'col' }, h, info(h, tipOf(h)))))),
+    el('tbody', {}, ...rows.map(r => el('tr', {}, ...r.map((c, i) => el('td', { class: i >= numFrom ? 'n' : '' }, c ?? '–'))))))));
+}
+// header text and info symbols are in place now, so the sort buttons can be added right away
+const sortableLater = wrap => makeSortable(wrap);
+const STAT_HEADS = ['Ø Unbeschadet %', 'Ø Punkte %', 'Ø 3-Punkte %', 'Gefechte', 'S / U / N', 'Clean S / N / Doppel', 'Siege %', 'Gänge'];
+const statCells = s => [rate(s.u, s.n), rate(s.p, 3 * s.n), rate(s.h, s.n), s.f, `${s.w} / ${s.d} / ${s.l}`, cleanText(s), rate(s.w, s.f), s.n];
+const SERIES = ['Seitschwert', 'Rapier'];
+const METRICS = [['u', 'Unbeschadet %', s => [s.u, s.n]], ['p', 'Punkte %', s => [s.p, 3 * s.n]], ['h', '3-Punkte %', s => [s.h, s.n]]];
+let chartMetric = 'u';
+function svg(tag, attrs = {}, text) {
+  const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text != null) e.textContent = t(text);
+  return e;
+}
+// one point per tournament and weapon (all disciplines of that weapon together), oldest left
+function timeline(fights) {
+  const events = [...groupBy(fights, x => x.t.tref).values()]
+    .map(list => ({ t: list[0].t, by: new Map([...groupBy(list, x => weaponOf(x.key))].map(([w, l]) => [w, { s: statsOf(l), keys: [...new Set(l.map(x => label(x.key)))] }])) }))
+    .sort((a, b) => a.t.iso.localeCompare(b.t.iso));
+  const used = SERIES.filter(w => events.some(e => e.by.has(w)));
+  const root = el('div', { class: 'chart' }), seg = el('div', { class: 'ca-seg ca-quiet', role: 'group', 'aria-label': 'Kennzahl' });
+  const legend = el('div', { class: 'legend' }), scroll = el('div', { class: 'plot' }), table = el('details', { class: 'asTable' });
+  if (used.length > 1) used.forEach(w => legend.append(el('span', {}, el('i', { class: 'key s-' + w }), t(w))));
+  else legend.append(el('span', {}, el('i', { class: 'key s-' + used[0] }), T('nur ', 'only ') + t(used[0])));
+  root.append(el('div', { class: 'chartHead' }, seg, legend), scroll, table);
+  function draw() {
+    const [, title, parts] = METRICS.find(m => m[0] === chartMetric);
+    const value = (e, w) => { const d = e.by.get(w); if (!d) return null; const [a, b] = parts(d.s); return { v: b ? a / b * 100 : 0, text: rate(a, b) }; };
+    segButtons(seg, METRICS.map(m => [m[0], m[1]]), chartMetric, k => { chartMetric = k; draw(); });
+    const L = 40, R = 52, TOP = 22, H = 220, B = 44;
+    const W = Math.max(scroll.clientWidth || 700, L + R + events.length * 62);
+    const x = i => L + (W - L - R) * (i + 0.5) / events.length, y = v => TOP + H * (1 - v / 100);
+    const g = svg('svg', { width: W, height: TOP + H + B, viewBox: `0 0 ${W} ${TOP + H + B}`, role: 'img', 'aria-label': T(`${title} je Event, chronologisch`, `${t(title)} per event, chronological`) });
+    [0, 25, 50, 75, 100].forEach(v => g.append(svg('line', { class: 'grid', x1: L, x2: W - R, y1: y(v), y2: y(v) }), svg('text', { class: 'tick', x: L - 8, y: y(v) + 4, 'text-anchor': 'end' }, v + (v === 100 ? ' %' : ''))));
+    events.forEach((e, i) => {
+      const year = e.t.iso.slice(0, 4);
+      g.append(svg('text', { class: 'tick', x: x(i), y: TOP + H + 18, 'text-anchor': 'middle' }, T(`${e.t.iso.slice(8, 10)}.${e.t.iso.slice(5, 7)}.`, `${e.t.iso.slice(8, 10)}/${e.t.iso.slice(5, 7)}`)));
+      if (!i || events[i - 1].t.iso.slice(0, 4) !== year) {
+        const left = L + (W - L - R) * i / events.length;
+        if (i) g.append(svg('line', { class: 'yearline', x1: left, x2: left, y1: TOP - 8, y2: TOP + H + B - 4 }));
+        g.append(svg('text', { class: 'year', x: left + 6, y: TOP + H + 38 }, year));
+      }
+    });
+    const cross = svg('line', { class: 'cross', y1: TOP, y2: TOP + H, visibility: 'hidden' });
+    g.append(cross);
+    const ends = [];
+    used.forEach(w => {
+      const pts = events.map((e, i) => ({ i, d: value(e, w) })).filter(q => q.d);
+      g.append(svg('polyline', { class: 'line s-' + w, points: pts.map(q => `${x(q.i)},${y(q.d.v)}`).join(' ') }));
+      pts.forEach(q => g.append(svg('circle', { class: 'dot s-' + w, cx: x(q.i), cy: y(q.d.v), r: 4.5 })));
+      const last = pts[pts.length - 1];
+      ends.push({ x: x(last.i) + 9, y: y(last.d.v) + 4, text: last.d.text });
+    });
+    ends.sort((a, b) => a.y - b.y).forEach((q, k) => {
+      if (k && Math.abs(q.x - ends[k - 1].x) < 40 && q.y - ends[k - 1].y < 13) q.y = ends[k - 1].y + 13;
+      g.append(svg('text', { class: 'endlabel', x: q.x, y: q.y }, q.text));
+    });
+    events.forEach((e, i) => {
+      const lines = used.filter(w => e.by.has(w)).map(w => `${t(w)}: ${value(e, w).text} % (${e.by.get(w).keys.join(', ')}; ${e.by.get(w).s.f} ${t('Gefechte')})`);
+      const hit = svg('rect', { class: 'hit', x: L + (W - L - R) * i / events.length, y: TOP, width: (W - L - R) / events.length, height: H + 24, tabindex: 0, 'aria-label': `${e.t.name}, ${e.t.datum}. ${t(title)}. ${lines.join('. ')}` });
+      const show = ev => {
+        if (ev) ev.stopPropagation();
+        cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.setAttribute('visibility', 'visible');
+        pop.replaceChildren(el('b', { text: e.t.name }), el('div', { text: `${e.t.datum} · ${t(title)}` }), ...lines.map(x => el('div', { text: x })));
+        pop.hidden = false;
+        const r = hit.getBoundingClientRect(), pw = pop.offsetWidth, vw = document.documentElement.clientWidth;
+        pop.style.left = Math.max(8, Math.min(r.left + r.width / 2 + 12, vw - pw - 8)) + 'px';
+        pop.style.top = Math.max(8, r.top + 8) + 'px';
+      };
+      const hide = () => { cross.setAttribute('visibility', 'hidden'); closePop(); };
+      hit.addEventListener('pointerenter', () => show()); hit.addEventListener('pointerleave', ev => { if (ev.pointerType === 'mouse') hide(); });
+      hit.addEventListener('focus', () => show()); hit.addEventListener('blur', hide); hit.addEventListener('click', show);
+      g.append(hit);
+    });
+    scroll.replaceChildren(g);
+    const open = table.open;
+    table.replaceChildren(el('summary', { text: 'Werte als Tabelle' }), simpleTable(['Datum', 'Event', ...used.map(w => `${t(w)}: ${t(title)}`)],
+      events.map(e => [e.t.datum, e.t.name, ...used.map(w => value(e, w)?.text)]), 2));
+    table.open = open;
+  }
+  requestAnimationFrame(draw);
+  draw();
+  return root;
+}
+function showProfile(name) {
+  tipContext = {};
+  const box = $('profile'), recs = PEOPLE.get(name);
+  box.replaceChildren(backButton());
+  if (!recs) { box.append(el('p', { class: 'meta', text: 'Zu diesem Namen gibt es kein Profil.' })); return; }
+  const byDate = recs.slice().sort((a, b) => b.t.iso.localeCompare(a.t.iso));
+  const fights = fightsOf(name, recs), all = statsOf(fights);
+  const attended = new Map(byDate.map(x => [x.t.tref, x.t]));
+  const karten = [0, 1, 2].map(i => [...attended.values()].reduce((n, t) => n + t.karten[i], 0));
+  const opponents = groupBy(fights, x => x.opp);
+  const years = [...new Set(byDate.map(x => x.year))].sort();
+  box.append(el('h2', { text: name }), el('p', { class: 'meta' },
+    isClub(byDate[0].r.verein) ? clubLink(byDate[0].r.verein) : T('ohne Verein', 'no club'),
+    T(` · dabei seit ${years[0]} · Gesamtwerte über alle Jahre und Turniere (auch Zusatzturniere)`,
+      ` · competing since ${years[0]} · totals over all years and tournaments (including extra tournaments)`)));
+  const tile = (name, v) => el('div', { class: 'tile' }, el('span', {}, name, info(name, tipOf(name))), el('b', {}, v));
+  box.append(el('div', { class: 'tiles' },
+    tile('Events', attended.size), tile('Ø Unbeschadet %', rate(all.u, all.n)), tile('Ø Punkte %', rate(all.p, 3 * all.n)), tile('Ø 3-Punkte %', rate(all.h, all.n)), tile('Gefechte', all.f), tile('S / U / N', `${all.w} / ${all.d} / ${all.l}`), tile('Clean S / N / Doppel', cleanText(all)), tile('Siege %', rate(all.w, all.f)),
+    tile('Gänge', all.n),
+    tile('Punkte : Gegenpunkte', `${all.p} : ${all.op}`), tile('Gänge mit Gegentreffer %', rate(all.hit, all.n)), tile('Beide gepunktet %', rate(all.dbl, all.n)),
+    tile('Turniersiege', byDate.filter(x => x.t.platz === 1).length),
+    tile('Podestplätze 1. / 2. / 3.', [1, 2, 3].map(p => byDate.filter(x => x.t.platz === p).length).join(' / ')),
+    tile('Verschiedene Gegner:innen', opponents.size - (opponents.has('Anonymous') ? 1 : 0)), tile('Karten', cards(karten))));
+
+  const section = name => box.append(el('h3', {}, name, info(name, tipOf(name))));
+  const split = (title, first, fn) => { section(title); box.append(simpleTable([first, ...STAT_HEADS], [...groupBy(fights, fn)].map(([k, l]) => [t(k), ...statCells(statsOf(l))]))); };
+  split('Nach Disziplin', 'Disziplin', x => weaponOf(x.key));
+  split('Nach Turnier', 'Turnier', x => label(x.key));
+  split('Pool und Finalrunden', 'Phase (laut Turniersoftware)', x => x.round === 'Pool' ? 'Poolrunden' : 'K.-o.- und Finalrunden');
+
+  section('Verteilung der eigenen Punkte je Gang');
+  box.append(simpleTable(['Eigene Punkte', 'Gänge', 'Anteil %'], all.own.map((n, i) => [String(i), n, rate(n, all.n)])));
+
+  section('Turnierplatzierungen');
+  box.append(simpleTable(['Datum', 'Event', 'Turnier', 'Turnierplatz'],
+    byDate.map(x => [x.t.datum, eventLink(x.t.tref, x.t.name), label(x.key), tPlace(x.t)]), 3));
+
+  section('Platzierungen in den Jahresranglisten');
+  const places = [...groupBy(recs, x => x.year + '|' + x.key).values()].map(l => l[0])
+    .sort((a, b) => b.year.localeCompare(a.year) || label(a.key).localeCompare(label(b.key), 'de'));
+  box.append(simpleTable(['Jahr', 'Turnier', 'Platz', 'Score', 'Gewertete Turniere', 'Ø Unbeschadet %'], places.map(({ year, key, r }) => [
+    el('a', { href: '#' + encodeURIComponent(year + '/' + key), text: year }), label(key),
+    placeText(key, r.platz), r.score, `${r.gew} ${T('von', 'of')} ${r.turniere.length}`, r.au]), 2));
+
+  const rated = recs.filter(x => x.t.status !== 'unter4');
+  if (rated.length) {
+    section('Bestes Turnier je Disziplin (ab 4 Gefechten, nach Unbeschadet %)');
+    box.append(simpleTable(['Disziplin', 'Event', 'Turnier', 'Unbeschadet %', 'Punkte %', '3-Punkte %'],
+      [...groupBy(rated, x => weaponOf(x.key))].map(([w, l]) => {
+        const b = l.slice().sort((a, c) => num(c.t.u) - num(a.t.u) || num(c.t.p) - num(a.t.p))[0];
+        return [t(w), b.t.name, label(b.key), b.t.u, b.t.p, b.t.h];
+      }), 3));
+  }
+
+  section('Verlauf nach Event und Jahr');
+  box.append(timeline(fights));
+
+  section('Vereinshistorie');
+  box.append(simpleTable(['Datum', 'Event', 'Verein'], [...attended.values()].map(t => [t.datum, eventLink(t.tref, t.name), clubLink(t.verein)]), 3));
+
+  section('Gegnerbilanz');
+  box.append(simpleTable(['Gegner:in', 'Ø Unbeschadet %', 'Gefechte', 'S / U / N', 'Clean S / N / Doppel', 'Gänge', 'Eigene Punkte', 'Gegenpunkte'],
+    [...opponents].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0], 'de')).map(([o, l]) => {
+      const s = statsOf(l);
+      return [personLink(o), rate(s.u, s.n), s.f, `${s.w} / ${s.d} / ${s.l}`, cleanText(s), s.n, s.p, s.op];
+    })));
+
+  section('Alle Turnierergebnisse');
+  box.append(resultsTable(byDate));
+
+  box.append(el('details', { class: 'fights' }, el('summary', { text: T(`Alle ${fights.length} Gefechte`, `All ${fights.length} fights`) }),
+    el('p', { class: 'meta', text: 'Gänge als eigene Punkte : Gegenpunkte.' }),
+    simpleTable(['Datum', 'Event', 'Turnier', 'Runde', 'Gegner:in', 'Gänge', 'Ergebnis'], fights.map(x => [
+      x.t.datum, x.t.name, label(x.key), x.round, personLink(x.opp), x.bouts.map(b => b.join(':')).join('  '),
+      x.res > 0 ? 'Sieg' : x.res < 0 ? 'Niederlage' : 'Unentschieden']), 7)));
+}
+
+// ---------- club overview (#verein/<name>) ----------
+const isClub = c => Boolean(c) && c !== '-' && !c.includes(',');   // team events list members as "club"
+const clubHash = c => '#verein/' + encodeURIComponent(c);
+const clubsOf = c => isClub(c) ? c.split(' / ') : [];   // "A / B": registered for both
+function oneClubLink(c) {
+  const a = el('a', { class: 'club-link', href: clubHash(c), text: c });
+  a.addEventListener('click', ev => ev.stopPropagation());
+  return a;
+}
+function clubLinks(list) {
+  if (!list.length) return document.createTextNode('–');
+  return el('span', {}, ...list.flatMap((c, i) => i ? [' / ', oneClubLink(c)] : [oneClubLink(c)]));
+}
+const clubLink = c => clubLinks(clubsOf(c));
+// double membership (a registration naming both clubs, or listed in config/mitgliedschaften.yml)
+// beats "moved to" (the latest registration no longer names this club)
+function membershipNote(name, recs, club) {
+  const lists = recs.map(x => clubsOf(x.t.verein));
+  if (DATA.doppelt[name]) lists.push(DATA.doppelt[name]);
+  const double = [...new Set(lists.filter(l => l.includes(club)).flat())].filter(c => c !== club);
+  if (double.length) return el('span', {}, t('doppelte Mitgliedschaft: '), clubLinks(double));
+  const latest = clubsOf(recs.slice().sort((a, b) => b.t.iso.localeCompare(a.t.iso))[0].t.verein);
+  if (latest.length && !latest.includes(club)) return el('span', {}, t('gewechselt zu '), clubLinks(latest));
+  return '';
+}
+// everyone who competed for the club; counted are only the results at events they were registered for it
+function showClub(club) {
+  tipContext = CONTEXT_TIPS.club;
+  // an old link with an alternative name shows the same club
+  club = Object.keys(DATA.alternativ).find(c => DATA.alternativ[c].some(a => a.toLowerCase() === club.toLowerCase())) || club;
+  const box = $('profile');
+  box.replaceChildren(backButton(), ' ', el('a', { class: 'ca-btn', href: '#vereine', text: 'Vereinsranking' }));
+  const members = [];
+  for (const [name, recs] of PEOPLE) {
+    const own = recs.filter(x => !isTeam(x.key) && clubsOf(x.t.verein).includes(club));
+    if (!own.length) continue;
+    const events = new Set(own.map(x => x.t.tref));
+    const credited = new Set(own.map(x => x.t.tref + '|' + x.key));   // only what was fenced registered for this club
+    const fights = fightsOf(name, own).filter(x => credited.has(x.t.tref + '|' + x.key));
+    members.push({ name, own, events, fights, s: statsOf(fights), note: membershipNote(name, recs, club),
+      podium: [1, 2, 3].map(p => own.filter(x => x.t.platz === p).length) });
+  }
+  if (!members.length) { box.append(el('p', { class: 'meta', text: 'Zu diesem Verein gibt es keine Ergebnisse.' })); return; }
+  members.sort((a, b) => b.s.f - a.s.f || a.name.localeCompare(b.name, 'de'));
+  const all = statsOf(members.flatMap(m => m.fights));
+  const events = new Set(members.flatMap(m => [...m.events]));
+  const podium = [0, 1, 2].map(i => members.reduce((n, m) => n + m.podium[i], 0));
+  const alias = DATA.alternativ[club];
+  box.append(clubTitle(club), alias ? el('p', { class: 'meta', text: T('Auch bekannt als: ', 'Also known as: ') + alias.join(', ') }) : '', el('p', { class: 'meta',
+    text: 'Gezählt sind die Ergebnisse aller Events, bei denen jemand für diesen Verein gemeldet war (alle Jahre und Turniere). Doppelmeldungen zählen für beide Vereine. Vereinsinterne Gefechte zählen für beide Seiten.' }));
+  const tile = (name, v) => el('div', { class: 'tile' }, el('span', {}, name, info(name, tipOf(name))), el('b', {}, v));
+  box.append(el('div', { class: 'tiles' },
+    tile('Fechter:innen', members.length), tile('Events', events.size), tile('Ø Unbeschadet %', rate(all.u, all.n)), tile('Ø Punkte %', rate(all.p, 3 * all.n)), tile('Gefechte', all.f),
+    tile('S / U / N', `${all.w} / ${all.d} / ${all.l}`), tile('Clean S / N / Doppel', cleanText(all)), tile('Siege %', rate(all.w, all.f)),
+    tile('Podestplätze 1. / 2. / 3.', podium.join(' / '))));
+  tipContext = CONTEXT_TIPS.clubMembers;
+  box.append(el('h3', { text: 'Fechter:innen' }), simpleTable(
+    ['Name', 'Kommentar', 'Ø Unbeschadet %', 'Events', 'Gefechte', 'S / U / N', 'Clean S / N / Doppel', 'Siege %', 'Podestplätze 1. / 2. / 3.'],
+    members.map(m => [personLink(m.name), m.note,
+      rate(m.s.u, m.s.n), m.events.size, m.s.f, `${m.s.w} / ${m.s.d} / ${m.s.l}`, cleanText(m.s), rate(m.s.w, m.s.f), m.podium.join(' / ')]), 2));
+}
+// ---------- club ranking (#vereine): extra statistic, not part of the league rating ----------
+// PO 2026-11-29: ranked as soon as one of the three applies in the current selection
+const CLUB_MIN = { members: 2, events: 2, fights: 26 };
+const clubRanked = c => c.members >= CLUB_MIN.members || c.events.size >= CLUB_MIN.events || c.s.f >= CLUB_MIN.fights;
+const crank = { year: 'alle', weapon: 'alle', sort: null };
+let allFights = null;   // person -> fights, computed once
+function clubRows() {
+  if (!allFights) allFights = new Map([...PEOPLE].map(([name, recs]) => [name, fightsOf(name, recs)]));
+  const clubs = new Map();
+  for (const [name, recs] of PEOPLE) {
+    const own = recs.filter(x => !isTeam(x.key) && (crank.year === 'alle' || x.year === crank.year) && (crank.weapon === 'alle' || weaponOf(x.key) === crank.weapon));
+    for (const club of new Set(own.flatMap(x => clubsOf(x.t.verein)))) {
+      const mine = own.filter(x => clubsOf(x.t.verein).includes(club));
+      const credited = new Set(mine.map(x => x.t.tref + '|' + x.key));
+      if (!clubs.has(club)) clubs.set(club, { club, members: 0, events: new Set(), fights: [], podium: [0, 0, 0] });
+      const c = clubs.get(club);
+      c.members++;
+      mine.forEach(x => { c.events.add(x.t.tref); if (x.t.platz >= 1 && x.t.platz <= 3) c.podium[x.t.platz - 1]++; });
+      c.fights.push(...allFights.get(name).filter(x => credited.has(x.t.tref + '|' + x.key)));
+    }
+  }
+  const rows = [...clubs.values()].map(c => ({ ...c, s: statsOf(c.fights) }));
+  const cmp = (a, b) => b.s.u * a.s.n - a.s.u * b.s.n || b.s.p * a.s.n - a.s.p * b.s.n || b.s.w * a.s.f - a.s.w * b.s.f;
+  const ranked = rows.filter(clubRanked).sort(cmp);
+  ranked.forEach((c, i) => { c.platz = i && !cmp(ranked[i - 1], c) ? ranked[i - 1].platz : i + 1; });
+  return [...ranked, ...rows.filter(c => !clubRanked(c)).sort(cmp)];
+}
+const share = (a, b) => b ? a / b : -1;
+const CLUB_COLS = [
+  { id: 'platz', t: 'Platz', n: 1, v: c => -(c.platz ?? 1e9), cell: c => c.platz ?? el('span', { class: 'st unter4',
+    text: T('ohne Platz', 'unranked') }) },
+  { id: 'club', t: 'Verein', v: c => c.club.toLocaleLowerCase('de'), cell: c => oneClubLink(c.club) },
+  { id: 'au', t: 'Ø Unbeschadet %', n: 1, v: c => share(c.s.u, c.s.n), cell: c => rate(c.s.u, c.s.n) },
+  { id: 'ap', t: 'Ø Punkte %', n: 1, v: c => share(c.s.p, 3 * c.s.n), cell: c => rate(c.s.p, 3 * c.s.n) },
+  { id: 'wp', t: 'Siege %', n: 1, v: c => share(c.s.w, c.s.f), cell: c => rate(c.s.w, c.s.f) },
+  { id: 'dp', t: 'Unentschieden %', n: 1, v: c => share(c.s.d, c.s.f), cell: c => rate(c.s.d, c.s.f) },
+  { id: 'lp', t: 'Niederlagen %', n: 1, v: c => share(c.s.l, c.s.f), cell: c => rate(c.s.l, c.s.f) },
+  { id: 'sun', t: 'S / U / N', n: 1, parts: [['S', 'w'], ['U', 'd'], ['N', 'l']].map(([t, k]) => ({ id: 'csun' + k, t, n: 1, v: c => c.s[k] })), cell: c => `${c.s.w} / ${c.s.d} / ${c.s.l}` },
+  { id: 'clean', t: 'Clean S / N / Doppel', n: 1, parts: [['S', 'cw'], ['N', 'cl'], ['Doppel', 'dbl']].map(([t, k]) => ({ id: 'ccl' + k, t, n: 1, v: c => c.s[k] })), cell: c => cleanText(c.s) },
+  { id: 'gefechte', t: 'Gefechte', n: 1, v: c => c.s.f, cell: c => c.s.f },
+  { id: 'members', t: 'Fechter:innen', n: 1, v: c => c.members, cell: c => c.members },
+  { id: 'events', t: 'Events', n: 1, v: c => c.events.size, cell: c => c.events.size },
+  { id: 'podium', t: 'Podestplätze 1. / 2. / 3.', n: 1, v: c => c.podium[0] * 1e6 + c.podium[1] * 1e3 + c.podium[2], cell: c => c.podium.join(' / ') },
+];
+function showClubRanking() {
+  tipContext = CONTEXT_TIPS.clubRanking;
+  const box = $('profile');
+  box.replaceChildren(backButton(), el('h2', {}, 'Vereinsranking', el('span', { class: 'badge', text: 'Zusatzstatistik' })),
+    el('p', { class: 'meta', text: 'Reihenfolge nach Ø Unbeschadet %, bei Gleichstand Ø Punkte %, dann Siege %. Einen Platz gibt es, sobald in dieser Auswahl mindestens eines zutrifft: mehr als 1 Person, mehr als 1 Event oder mehr als 25 Gefechte. Gezählt wird jeweils, was für den Verein gefochten wurde; Doppelmeldungen zählen für beide, vereinsinterne Gefechte für beide Seiten. Kein Teil der Liga-Wertung.' }));
+  const pick = (title, items, key) => {
+    const seg = el('div', { class: 'ca-seg ca-quiet', role: 'group', 'aria-label': title });
+    segButtons(seg, items, crank[key], v => { crank[key] = v; showClubRanking(); });
+    return el('div', { class: 'ctl' }, el('span', { text: title }), seg);
+  };
+  box.append(el('div', { class: 'controls' },
+    pick('Jahr', [['alle', t('Alle Jahre')], ...years.map(y => [y, y])], 'year'),
+    pick('Disziplin', [['alle', t('Beide')], ['Seitschwert', t('Seitschwert')], ['Rapier', 'Rapier']], 'weapon')));
+  const rows = clubRows();
+  if (crank.sort) {
+    const col = CLUB_COLS.flatMap(c => c.parts || [c]).find(c => c.id === crank.sort.id), d = crank.sort.dir;
+    rows.sort((a, b) => { const x = col.v(a), y = col.v(b); return (x < y ? -1 : x > y ? 1 : 0) * d || (a.platz ?? 1e9) - (b.platz ?? 1e9); });
+  }
+  const head = CLUB_COLS.map(c => {
+    const parts = c.parts || [c];
+    const buttons = parts.map(x => {
+      const on = crank.sort && crank.sort.id === x.id;
+      const b = el('button', { type: 'button', class: 'sort', text: t(x.t) + (on ? (crank.sort.dir > 0 ? ' ▲' : ' ▼') : '') });
+      b.addEventListener('click', () => { crank.sort = x.id === 'platz' ? null : { id: x.id, dir: on ? -crank.sort.dir : (x.n ? -1 : 1) }; showClubRanking(); });
+      return b;
+    });
+    const on = crank.sort && parts.some(x => x.id === crank.sort.id);
+    return el('th', { class: c.n ? 'n' : '', scope: 'col', 'aria-sort': on ? (crank.sort.dir > 0 ? 'ascending' : 'descending') : 'none' },
+      c.id === 'clean' ? 'Clean ' : null, ...buttons.flatMap((b, i) => i ? [' / ', b] : [b]), info(c.t, tipOf(c.t)));
+  });
+  box.append(el('div', { class: 'wrap clubrank' }, el('table', {}, el('thead', {}, el('tr', {}, ...head)),
+    el('tbody', {}, ...rows.flatMap((c, i) => {
+      const row = el('tr', { class: c.platz ? '' : 'noplace' }, ...CLUB_COLS.map(col => el('td', { class: (col.n ? 'n' : '') + (col.id === 'au' ? ' score' : '') }, col.cell(c))));
+      if (crank.sort || c.platz || (i && !rows[i - 1].platz)) return [row];
+      const count = rows.filter(x => !x.platz).length;   // divider before the first club without a place
+      return [el('tr', { class: 'divider' }, el('td', { colspan: CLUB_COLS.length }, el('b', { text: T('Ohne Platz', 'Unranked') }),
+        T(` – ${count} Vereine mit nur 1 Person, nur 1 Event und höchstens 25 Gefechten in dieser Auswahl.`,
+          ` – ${count} clubs with only 1 person, only 1 event and at most 25 fights in this selection.`))), row];
+    })))));
+}
+// ---------- sortable tables (opponents, expanded rows, profiles, events, clubs) ----------
+const MONTH_NO = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 };
+function sortValue(text) {
+  const x = text.trim();
+  if (x === '' || x === '–') return null;
+  let m = [...x.matchAll(/(\d{1,2})\.(\d{2})\.(\d{4})|(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{4})/g)].pop();
+  if (m) return [m[1] ? +m[3] * 10000 + +m[2] * 100 + +m[1] : +m[6] * 10000 + MONTH_NO[m[5]] * 100 + +m[4]];
+  if (/^\d+( \/ \d+)+$/.test(x)) return x.split(' / ').map(Number);
+  m = x.match(/^(\d+(?:[.,]\d+)?)(?:\.|st|nd|rd|th)?(?: (?:von|of) \d+| \(.*\))?$/);
+  return m ? [parseFloat(m[1].replace(',', '.'))] : x.toLocaleLowerCase('de');
+}
+function compareValues(a, b) {
+  if (typeof a === 'string' || typeof b === 'string') return String(a).localeCompare(String(b), 'de');
+  for (let i = 0; i < Math.max(a.length, b.length); i++) { const d = (a[i] ?? 0) - (b[i] ?? 0); if (d) return d; }
+  return 0;
+}
+// "S / U / N" and "Clean S / N / Doppel" (in both languages): every part sorts on its own
+const SPLIT_HEAD = /^(Clean )?([SW]) \/ ([UDNL]) \/ (N|L|Doppel|Double)$/;
+function makeSortable(wrap) {
+  const table = wrap.querySelector('table'), body = table.tBodies[0], ths = [...table.tHead.rows[0].cells];
+  const reset = () => ths.forEach(o => {
+    o.setAttribute('aria-sort', 'none');
+    o.querySelectorAll('.sort').forEach(b => { delete b.dataset.dir; b.textContent = b.textContent.replace(/ [▲▼]$/, ''); });
+  });
+  ths.forEach((th, i) => {
+    const textNode = th.firstChild;
+    if (!textNode || textNode.nodeType !== 3 || !textNode.textContent) return;
+    const name = textNode.textContent, split = name.match(SPLIT_HEAD);
+    const sorter = (label, part) => {
+      const button = el('button', { type: 'button', class: 'sort' });
+      button.textContent = label;
+      button.addEventListener('click', ev => {
+        ev.stopPropagation();
+        const rows = [...body.rows];
+        const values = new Map(rows.map(r => {
+          const v = sortValue(r.cells[i].textContent);
+          return [r, part == null || !Array.isArray(v) ? v : [v[part]]];
+        }));
+        const placeColumn = /Platz|Rank|place/i.test(name) && !/S \/|W \/|Podest|Podium/i.test(name);
+        const numeric = rows.some(r => Array.isArray(values.get(r)));
+        const dir = button.dataset.dir ? -Number(button.dataset.dir) : (numeric && !placeColumn ? -1 : 1);
+        reset();
+        button.dataset.dir = dir;
+        th.setAttribute('aria-sort', dir > 0 ? 'ascending' : 'descending');
+        button.textContent += dir > 0 ? ' ▲' : ' ▼';
+        rows.sort((a, b) => {
+          const x = values.get(a), y = values.get(b);
+          return x === null || y === null ? (x === null) - (y === null) : compareValues(x, y) * dir;   // empty cells last
+        });
+        body.append(...rows);
+      });
+      if (part != null) button.title = T('Nach diesem Wert sortieren', 'Sort by this value');
+      return button;
+    };
+    if (split) {
+      const parts = [split[2], split[3], split[4]].flatMap((label, k) => k ? [document.createTextNode(' / '), sorter(label, k)] : [sorter(label, k)]);
+      th.replaceChild(parts[0], textNode);
+      if (split[1]) th.insertBefore(document.createTextNode(split[1]), parts[0]);
+      parts.slice(1).reduce((after, node) => (after.after(node), node), parts[0]);
+    } else th.replaceChild(sorter(name), textNode);
+  });
+  return wrap;
+}
+
+// ---------- event overviews (#events, #event/<id>; old links #turnier/<id>) ----------
+const eventHash = tref => '#event/' + tref;
+function eventLink(tref, name) {
+  const a = el('a', { class: 'club-link', href: eventHash(tref) });
+  a.textContent = name;
+  a.addEventListener('click', ev => ev.stopPropagation());
+  return a;
+}
+let eventIndex = null;
+function events() {
+  if (!eventIndex) {
+    eventIndex = new Map();
+    for (const [year, lists] of Object.entries(DATA.jahre)) {
+      if (year === 'ewig') continue;
+      for (const [key, rows] of Object.entries(lists)) for (const r of rows) for (const x of r.turniere) {
+        if (!eventIndex.has(x.tref)) eventIndex.set(x.tref, { tref: x.tref, name: x.name, datum: x.datum, iso: x.iso, lists: new Map() });
+        const e = eventIndex.get(x.tref);
+        if (!e.lists.has(key)) e.lists.set(key, []);
+        e.lists.get(key).push({ name: r.name, t: x });
+      }
+    }
+  }
+  return eventIndex;
+}
+const keyOrder = key => { const i = Object.keys(DATA.labels).indexOf(key); return (i < 0 ? '9' : String(i)) + label(key); };
+const namesOf = (e, teams) => [...e.lists].filter(([key]) => isTeam(key) === teams).flatMap(([, rows]) => rows.map(x => x.name));
+const peopleOf = e => new Set(namesOf(e, false)).size;
+const teamsOf = list => new Set(list.flatMap(e => namesOf(e, true))).size;
+function showEvents() {
+  tipContext = CONTEXT_TIPS.eventList;
+  const rows = [...events().values()].sort((a, b) => b.iso.localeCompare(a.iso));
+  $('profile').replaceChildren(backButton(), el('h2', { text: 'Eventübersicht' }), makeSortable(simpleTable(
+    ['Datum', 'Event', 'Standort', 'Turniere', 'Teilnehmende'],
+    rows.map(e => [e.datum, eventLink(e.tref, e.name), locationLink(placeOf(e.tref)), [...e.lists.keys()].sort((a, b) => keyOrder(a).localeCompare(keyOrder(b))).map(label).join(', '), peopleOf(e)]), 4)));
+}
+// #event/<server>/<id> shows the whole event, .../<tournament key> only that tournament
+function showEvent(path) {
+  tipContext = CONTEXT_TIPS.event;
+  const parts = path.split('/'), tref = parts.slice(0, 2).join('/'), only = parts.slice(2).join('/');
+  const box = $('profile'), e = events().get(tref);
+  box.replaceChildren(backButton(), ' ', el('a', { class: 'ca-btn', href: '#events', text: 'Eventübersicht' }), ' ', el('a', { class: 'ca-btn', href: '#turniere', text: 'Einzelturnierübersicht' }));
+  if (e && e.lists.has(only)) box.append(' ', el('a', { class: 'ca-btn', href: eventHash(tref), text: 'Ganzes Event' }));
+  if (!e) { box.append(el('p', { class: 'meta', text: 'Zu diesem Event gibt es keine Ergebnisse.' })); return; }
+  const fights = DATA.gefechte.filter(f => f[0] === tref);
+  const tile = (name, v) => el('div', { class: 'tile' }, el('span', {}, name, info(name, tipOf(name))), el('b', {}, v));
+  const title = el('h2'); title.textContent = e.name;
+  box.append(title, el('p', { class: 'meta' }, e.datum + ' · ', locationLink(placeOf(tref))), el('div', { class: 'tiles' },
+    tile('Teilnehmende', peopleOf(e)), teamsOf([e]) ? tile('Teams', teamsOf([e])) : null, tile('Gefechte', fights.length), tile('Gänge', fights.reduce((n, f) => n + f[5].length / 2, 0))));
+  const shownKeys = e.lists.has(only) ? [only] : [...e.lists.keys()].sort((a, b) => keyOrder(a).localeCompare(keyOrder(b)));
+  for (const key of shownKeys) {
+    const heading = el('h3'); heading.textContent = label(key) + (key.startsWith('extra:') ? ` (${t('ungerankt')})` : '');
+    const rows = e.lists.get(key).slice().sort((a, b) => (a.t.platz ?? 1e9) - (b.t.platz ?? 1e9) || a.name.localeCompare(b.name, 'de'));
+    const tree = bracket(tref, key), format = formatOf(tref, key);
+    box.append(heading, formatBlock(tref, key), tree || '', standings(key, format, rows, tref));
+  }
+}
+
+// ---------- round format, elimination bracket and stage frames ----------
+const KO_NAMES = { 'Sixteenth Final': T('Sechzehntelfinale', 'Round of 32'), 'Eighth Final': T('Achtelfinale', 'Round of 16'),
+  'Quarter Final': T('Viertelfinale', 'Quarter-finals'), 'Semi Final': T('Halbfinale', 'Semi-finals'),
+  '3rd Place Match': T('Spiel um Platz 3', '3rd place match'), 'Final': T('Finale', 'Final') };
+const koName = r => KO_NAMES[r] || r;
+const formatOf = (tref, key) => DATA.formate[tref + '|' + key] || { phasen: [], ko: [] };
+function formatName(f) {
+  const parts = [];
+  if (f.phasen.length > 1) parts.push(f.phasen.length === 2 ? T('Doppeltes Round Robin', 'Double round robin') : `${f.phasen.length}× Round Robin`);
+  else if (f.phasen.length) parts.push('Round Robin');
+  const has = r => f.ko.some(k => k.runde === r);
+  const first = ['Sixteenth Final', 'Eighth Final', 'Quarter Final', 'Semi Final'].find(has);
+  if (first) parts.push(T('K.-o. ab ', 'elimination from ') + koName(first));
+  if (has('Final')) parts.push(T('Finale', 'final'));
+  return parts.join(' + ') || '–';
+}
+// "3", or the most frequent number with the range if the fights differ
+function boutText(counts) {
+  if (counts.length === 1) return String(counts[0][0]);
+  const usual = counts.slice().sort((a, b) => b[1] - a[1])[0];
+  const range = `${counts[0][0]}–${counts[counts.length - 1][0]}`;
+  return usual[1] > 1 ? T(`meist ${usual[0]} (${range})`, `mostly ${usual[0]} (${range})`) : range;
+}
+const phaseName = (f, i) => !i ? (f.phasen.length > 1 || f.ko.length ? T('Vorrunde', 'Preliminary round') : 'Round Robin')
+  : T('Champions- bzw. Finalpool', 'Champions or final pool');
+// bouts set in the tournament software, e.g. "pools 3, elimination 5"
+function setText(f) {
+  const values = list => [...new Set(list.map(x => x.vorgabe).filter(Boolean))].sort((a, b) => a - b).join('/');
+  return [[T('Round Robin ', 'round robin '), values(f.phasen)], [T('K.-o. und Finale ', 'elimination and final '), values(f.ko)]]
+    .filter(x => x[1]).map(x => x[0] + x[1]).join(', ');
+}
+// what was actually fought, with the number of fights that differ from the setting
+function foughtText(x) {
+  const notes = [];
+  if (x.mehr) notes.push(T(`${x.mehr} mit mehr`, `${x.mehr} with more`));
+  if (x.weniger) notes.push(T(`${x.weniger} mit weniger`, `${x.weniger} with fewer`));
+  return boutText(x.gaenge) + (notes.length ? ` · ${notes.join(', ')}` : '');
+}
+function formatBlock(tref, key) {
+  const f = formatOf(tref, key), before = tipContext;
+  tipContext = CONTEXT_TIPS.format;
+  const rows = [
+    ...f.phasen.map((p, i) => [phaseName(f, i), p.pools.length === 1 ? T(`1 Pool mit ${p.pools[0]}`, `1 pool of ${p.pools[0]}`)
+      : T(`${p.pools.length} Pools mit ${p.pools.join(', ')}`, `${p.pools.length} pools of ${p.pools.join(', ')}`), p.gefechte, p.vorgabe, foughtText(p)]),
+    ...f.ko.map(k => [koName(k.runde), T('K.-o.', 'elimination'), k.gefechte, k.vorgabe, foughtText(k)])];
+  const set = setText(f);
+  const box = el('details', { class: 'formatbox' }, el('summary', {}, 'Format: ' + formatName(f) + (set ? T(' · vorgegebene Gänge: ', ' · exchanges set: ') + set : '')),
+    simpleTable(['Phase', 'Aufbau', 'Gefechte', 'Gänge vorgegeben', 'Gänge gefochten'], rows, 2),
+    el('p', { class: 'meta', text: 'Vorgabe laut Einstellung in der Turniersoftware. Mehr Gänge sind Zusatzgänge, die je nach Siegkriterien und Zusatzregeln gefochten werden; Ergebnisse stehen wie gespeichert.' }));
+  tipContext = before;
+  return box;
+}
+// elimination bracket from the stored fights; earlier rounds are ordered so that they lead into the later ones
+function bracket(tref, key) {
+  const iso = events().get(tref).iso;
+  const matches = DATA.gefechte.filter(f => f[0] === tref && f[1] === key && f[2] !== 'Pool').map(f => {
+    const bouts = [], a = [0, 0, 0], b = [0, 0, 0];
+    for (let i = 0; i < f[5].length; i += 2) {
+      const x = f[5][i], y = f[5][i + 1];
+      bouts.push(`${x}:${y}`);
+      a[0] += isUnharmed(x, y, iso); a[1] += x; a[2] += x === 3; b[0] += isUnharmed(y, x, iso); b[1] += y; b[2] += y === 3;
+    }
+    let res = 0;
+    for (let i = 0; i < 3 && !res; i++) res = Math.sign(a[i] - b[i]);
+    return { round: f[2], names: [f[3], f[4]], scores: [a, b], res, bouts };
+  });
+  if (!matches.length) return null;
+  const order = ['Sixteenth Final', 'Eighth Final', 'Quarter Final', 'Semi Final', 'Final'];
+  const rounds = order.map(r => matches.filter(m => m.round === r));
+  for (let i = rounds.length - 2; i >= 0; i--) {
+    const next = rounds[i + 1].flatMap(m => m.names);
+    const pos = m => { const p = m.names.map(n => next.indexOf(n)).filter(x => x >= 0); return p.length ? Math.min(...p) : 99; };
+    rounds[i].sort((x, y) => pos(x) - pos(y));
+  }
+  const card = m => el('div', { class: 'match' }, ...[0, 1].map(i => el('div', { class: 'side' + (m.res === (i ? -1 : 1) ? ' won' : '') },
+    el('span', {}, personLink(m.names[i])), el('b', { title: T('unbeschadete Gänge · Punkte', 'unharmed exchanges · points') },
+      `${m.scores[i][0]} · ${m.scores[i][1]}`))), el('div', { class: 'bouts', text: m.bouts.join('  ') }));
+  const third = matches.filter(m => m.round === '3rd Place Match');
+  const columns = order.map((r, i) => [r, rounds[i]]).filter(([, list]) => list.length);
+  const cardOf = new Map();
+  const tree = el('div', { class: 'bracket' }, ...columns.map(([r, list]) => el('div', { class: 'round' },
+    el('p', { class: 'roundname', text: koName(r) }),
+    el('div', { class: 'slots' }, ...list.map(m => { const c = card(m); cardOf.set(m, c); return c; })))));
+  // the 3rd place match is not part of the tree: it stands below the final column
+  const below = third.length ? el('div', { class: 'thirdplace' }, el('p', { class: 'roundname', text: koName('3rd Place Match') }), ...third.map(card)) : null;
+  if (below) below.style.marginLeft = Math.max(0, columns.length - 1) * (250 + 36) + 'px';
+  // a line leads from each match to the next one of the person who advanced
+  const links = columns.slice(0, -1).flatMap(([, list], i) => list.map(m => {
+    const through = m.res ? [m.names[m.res > 0 ? 0 : 1]] : m.names;
+    const next = columns[i + 1][1].find(x => x.names.some(n => through.includes(n)));
+    return next ? [cardOf.get(m), cardOf.get(next)] : null;
+  })).filter(Boolean);
+  if (links.length) {
+    const lines = svg('svg', { 'aria-hidden': 'true' });
+    tree.append(lines);
+    // positions are only known once the tree is on screen, and change with the window width
+    new ResizeObserver(() => {
+      const base = tree.getBoundingClientRect();
+      lines.setAttribute('width', base.width); lines.setAttribute('height', base.height);
+      lines.replaceChildren(...links.map(([from, to]) => {
+        const x = from.getBoundingClientRect(), y = to.getBoundingClientRect();
+        const x1 = x.right - base.left, y1 = x.top + x.height / 2 - base.top, x2 = y.left - base.left, y2 = y.top + y.height / 2 - base.top;
+        return svg('path', { d: `M${x1} ${y1}H${(x1 + x2) / 2}V${y2}H${x2}` });
+      }));
+    }).observe(tree);
+  }
+  return el('div', {}, el('div', { class: 'bracketbox' }, tree, below), el('p', { class: 'meta', text: 'Je Person: unbeschadete Gänge · Punkte, darunter die einzelnen Gänge (oben : unten). Fett: Sieg nach unbeschadeten Gängen, dann Punkten, dann 3-Punkte-Treffern.' }));
+}
+// stage a person reached, as shown in the table of a tournament
+function stageText(f, x) {
+  if (x.stufe === 'champions') return T('Champions-/Finalpool', 'Champions/final pool');
+  if (x.stufe === 'pool') return T('Vorrunde', 'Preliminary round');
+  if (x.stufe === 'withdrawn') return T('Qualifiziert, nicht weiter angetreten', 'Qualified, did not continue');
+  return x.stufe ? koName(x.stufe) : '–';
+}
+// colour per highest stage reached; first round only stays unmarked
+const MARKS = { 'Final': 'final', '3rd Place Match': 'third', 'Semi Final': 'semi', 'Quarter Final': 'quarter',
+  'Eighth Final': 'early', 'Sixteenth Final': 'early', 'champions': 'champions', 'withdrawn': 'withdrawn' };
+// the class sits on the row itself, so the colour stays with the person after re-sorting
+function markStages(wrap, rows) {
+  wrap.classList.add('evtable');
+  [...wrap.querySelector('tbody').rows].forEach((tr, i) => {
+    const mark = MARKS[rows[i].t.stufe];
+    if (mark) tr.classList.add('marked', 'mark-' + mark);
+  });
+  return wrap;
+}
+// colours can be switched off; one setting for all tables, remembered in this browser
+let marksOn = true;
+try { marksOn = localStorage.getItem('tds-marks') !== 'off'; } catch (e) {}
+document.body.classList.toggle('nomarks', !marksOn);
+function marksSwitch() {
+  const box = el('input', { type: 'checkbox', class: 'marks-switch' });
+  box.checked = marksOn;
+  box.addEventListener('change', () => {
+    marksOn = box.checked;
+    document.body.classList.toggle('nomarks', !marksOn);
+    document.querySelectorAll('.marks-switch').forEach(x => { x.checked = marksOn; });
+    try { localStorage.setItem('tds-marks', marksOn ? 'on' : 'off'); } catch (e) {}
+  });
+  return el('label', { class: 'ca-check' }, box, T('Farben', 'Colours'));
+}
+function markLegend(format, rows) {
+  const order = Object.keys(MARKS);
+  const used = [...new Set(rows.map(x => x.t.stufe).filter(x => MARKS[x]))].sort((a, b) => order.indexOf(a) - order.indexOf(b));
+  if (!used.length) return '';
+  return el('div', { class: 'marklegend' }, marksSwitch(), ...used.map(stufe => el('span', { class: 'mark-' + MARKS[stufe], text: stageText(format, { stufe }) })));
+}
+
+// stages of a tournament in the order they were fought; the last one is the final standing
+function rankingViews(format) {
+  const n = format.phasen.length, views = [];
+  if (n > 1 || (n && format.ko.length)) views.push(['vor', T('Nur Vorrunde/Qualifier-Pool', 'Preliminary/qualifier pool only'), [0]]);
+  if (n > 1 && format.ko.length) views.push(['pools', T('Nach Champions-Pool', 'After champions pool'), format.phasen.map((_, i) => i)]);
+  const last = format.ko.length ? T('Nach K.-o./Finals', 'After elimination/finals') : n > 1 ? T('Nach Champions-Pool', 'After champions pool') : T('Endstand', 'Final standing');
+  views.push(['end', last, null]);
+  return views;
+}
+function phaseValues(t, wanted) {
+  const parts = wanted.map(i => t.phasen[i]).filter(Boolean);
+  if (!parts.length) return null;
+  const add = (a, b) => a.map((v, i) => v + b[i]);
+  const triple = field => parts.map(p => p[field].split(' / ').map(Number)).reduce(add).join(' / ');
+  const [u, p, h, n] = parts.map(x => x.roh).reduce(add);
+  return { rates: [u / n, p / (3 * n), h / n], texts: [rate(u, n), rate(p, 3 * n), rate(h, n)], n,
+    gefechte: parts.reduce((s, x) => s + x.gefechte, 0), sun: triple('sun'), clean: triple('clean') };
+}
+// order and shared places as the tournament software had them after this step (computed by build.py)
+function intermediate(rows, step, wanted) {
+  return rows.map(x => ({ x, v: phaseValues(x.t, wanted), platz: x.t.zwischen[step] }))
+    .filter(r => r.v && r.platz)
+    .sort((a, b) => a.platz - b.platz || a.x.name.localeCompare(b.x.name, 'de'));
+}
+// the standings of one tournament with a button per stage
+// pools of one tournament (build.py): per phase a list of pools, each [[name, rank in the pool], ...]
+const poolsOf = (tref, key) => DATA.pools[tref + '|' + key] || [];
+const poolName = i => String.fromCharCode(65 + i);
+const phaseTitle = (nr, count) => !nr ? (count > 1 ? T('Nur Vorrunde/Qualifier-Pool', 'Preliminary/qualifier pool') : 'Round Robin')
+  : count === 2 ? T('Champions-Pool', 'Champions pool') : `Phase ${nr + 1}`;
+// small tables with the standing inside each pool (local instead of overall rank)
+function poolTables(tref, key, rows) {
+  const phases = poolsOf(tref, key), byName = new Map(rows.map(x => [x.name, x]));
+  if (!phases.length || (phases.length === 1 && phases[0].length < 2)) return '';
+  const before = tipContext;
+  tipContext = CONTEXT_TIPS.pool;
+  const box = el('div', { class: 'poolbox' }, el('h4', { text: 'Pools' }),
+    el('p', { class: 'meta', text: 'Platz innerhalb des Pools nach dem Ranking der Turniersoftware; gleiche Quoten teilen sich den Platz. Die Buchstaben ordnen die Pools nach ihrem besten Platz; in der Turniersoftware können sie anders heißen.' }));
+  phases.forEach((pools, nr) => {
+    box.append(el('h5', { text: phaseTitle(nr, phases.length) }));
+    box.append(el('div', { class: 'poolgrid' }, ...pools.map((members, i) => {
+      const list = members.map(([name, rank]) => ({ x: byName.get(name), rank })).filter(r => r.x);
+      const table = simpleTable(['Poolplatz', 'Name', 'Unbeschadet %', 'Punkte %', '3-Punkte %', 'Gefechte', 'S / U / N', 'Gänge'],
+        list.map(({ x, rank }) => { const v = phaseValues(x.t, [nr]);
+          return [String(rank), personLink(x.name), ...v.texts, v.gefechte, v.sun, v.n]; }), 2);
+      return el('div', {}, pools.length > 1 ? el('p', { class: 'roundname', text: `Pool ${poolName(i)}` }) : '',
+        markStages(table, list.map(r => r.x)));
+    })));
+  });
+  tipContext = before;
+  return box;
+}
+// "B", or "B → Champions" for everyone who also fenced the champions pool
+function poolLabel(tref, key, name) {
+  const phases = poolsOf(tref, key);
+  const first = (phases[0] || []).findIndex(p => p.some(([n]) => n === name));
+  const later = phases.slice(1).some(pools => pools.some(p => p.some(([n]) => n === name)));
+  return (first >= 0 ? poolName(first) : '–') + (later ? T(' → Champions', ' → champions') : '');
+}
+function standings(key, format, rows, tref) {
+  const views = rankingViews(format), body = el('div'), team = isTeam(key);
+  const showPool = (poolsOf(tref, key)[0] || []).length > 1;
+  const seg = el('div', { class: 'ca-seg ca-quiet', role: 'group', 'aria-label': T('Stand', 'Standing') });
+  const who = [team ? 'Team' : 'Name', team ? 'Mitglieder' : 'Verein', ...(showPool ? ['Pool'] : [])];
+  const whoCells = x => [personLink(x.name), team ? x.t.verein : clubLink(x.t.verein), ...(showPool ? [poolLabel(tref, key, x.name)] : [])];
+  const shift = showPool ? 1 : 0;
+  const values = ['Unbeschadet %', 'Punkte %', '3-Punkte %', 'Gefechte', 'S / U / N', 'Clean S / N / Doppel', 'Gänge'];
+  function draw(current) {
+    const [, , wanted] = views.find(v => v[0] === current);
+    segButtons(seg, views.map(v => [v[0], v[1]]), current, draw);
+    const before = tipContext;
+    tipContext = wanted ? CONTEXT_TIPS.stand : CONTEXT_TIPS.event;
+    const list = wanted ? intermediate(rows, current, wanted) : rows.map(x => ({ x }));
+    const table = wanted
+      ? simpleTable(['Zwischenplatz', ...who, 'Erreicht', 'Endplatz', ...values],
+        list.map(({ x, v, platz }) => [`${placeNo(platz)} ${T('von', 'of')} ${list.length}`, ...whoCells(x), stageText(format, x.t), tPlace(x.t),
+          ...v.texts, v.gefechte, v.sun, v.clean, v.n]), 5 + shift)
+      : simpleTable(['Turnierplatz', ...who, 'Erreicht', ...values, 'Karten'],
+        list.map(({ x }) => [tPlace(x.t), ...whoCells(x), stageText(format, x.t), x.t.u, x.t.p, x.t.h, x.t.gefechte, x.t.sun, x.t.clean, x.t.gaenge, cards(x.t.karten)]), 4 + shift);
+    body.replaceChildren(markLegend(format, list.map(r => r.x)), markStages(table, list.map(r => r.x)),
+      wanted ? el('p', { class: 'meta', text: 'Reihenfolge nach dem Ranking der Turniersoftware; nach dem Champions-Pool stehen zuerst dessen Teilnehmende, dann alle anderen nach der Vorrunde. Die Werte fassen alle Gänge bis zu diesem Stand zusammen: Nach Unbeschadet % sortiert ergibt sich die Sicht der Liga-Wertung.' }) : '',
+      rows.some(x => x.t.stufe === 'withdrawn') ? el('p', { class: 'meta', text: '„Qualifiziert, nicht weiter angetreten“: nach der Vorrunde weitergekommen, in der nächsten Runde aber nicht mehr gefochten; der nächste Rang ist nachgerückt. Im Endstand deshalb hinter allen, die die nächste Runde gefochten haben.' }) : '');
+    tipContext = before;
+  }
+  draw('end');   // the final standing is shown first
+  return el('div', {}, views.length > 1 ? el('div', { class: 'ctl stand' }, el('span', { text: 'Stand' }), seg) : '', body, poolTables(tref, key, rows));
+}
+
+// ---------- tournament overview (#turniere): one row per tournament; team tournaments separately ----------
+function showTournaments() {
+  tipContext = CONTEXT_TIPS.tournamentList;
+  const all = [...events().values()].sort((a, b) => b.iso.localeCompare(a.iso))
+    .flatMap(e => [...e.lists.keys()].sort((a, b) => keyOrder(a).localeCompare(keyOrder(b))).map(key => ({ e, key })));
+  const compact = wrap => { wrap.classList.add('tourlist'); return wrap; };
+  const table = (list, countHead) => compact(simpleTable(
+    ['Turnier', 'Event', 'Datum', 'Format', '1. Platz', '2. Platz', '3. Platz', countHead, 'Gefechte', 'Gänge'],
+    list.map(({ e, key }) => {
+      const entries = e.lists.get(key), fights = DATA.gefechte.filter(f => f[0] === e.tref && f[1] === key);
+      const at = p => {
+        const names = entries.filter(x => x.t.platz === p).map(x => x.name);
+        return names.length ? el('span', {}, ...names.flatMap((n, i) => i ? [', ', personLink(n)] : [personLink(n)])) : '–';
+      };
+      // two columns, so one can sort by kind of tournament; the event gets the short name "TdS <location> (<year>)"
+      const place = placeOf(e.tref), short = place ? `TdS ${t(place)} (${e.iso.slice(0, 4)})` : e.name;
+      const name = el('span', {}, eventLink(e.tref + '/' + key, label(key)), key.startsWith('extra:') ? ` (${t('ungerankt')})` : '');
+      return [name, eventLink(e.tref, short), e.datum, formatName(formatOf(e.tref, key)), at(1), at(2), at(3), entries.length, fights.length, fights.reduce((n, f) => n + f[5].length / 2, 0)];
+    }), 7));
+  const box = $('profile'), teams = all.filter(x => isTeam(x.key));
+  box.replaceChildren(backButton(), el('h2', { text: 'Einzelturnierübersicht' }), table(all.filter(x => !isTeam(x.key)), 'Teilnehmende'));
+  if (teams.length) box.append(el('h3', { text: 'Teamturniere' }), table(teams, 'Teams'));
+}
+
+// ---------- location overviews (#standorte, #standort/<place>) ----------
+const placeOf = tref => DATA.standorte[tref] || null;
+const locationHash = place => '#standort/' + encodeURIComponent(place);
+// club logo (config/logos.yml), shown once on the club's own page
+function clubTitle(club) {
+  const src = DATA.logos[club];
+  const logo = src ? el('img', { class: 'clublogo', src, alt: '' }) : null;
+  const title = el('h2', { class: logo ? 'withlogo' : '' }, logo, el('span', {}, club));
+  return logo ? el('div', {}, title, el('p', { class: 'logonote', text: T('Logo bereitgestellt von ', 'Logo provided by ') + club })) : title;
+}
+function locationLink(place) {
+  if (!place) return document.createTextNode('–');
+  return el('a', { class: 'club-link', href: locationHash(place), text: place });
+}
+function eventsAt(place) { return [...events().values()].filter(e => placeOf(e.tref) === place).sort((a, b) => b.iso.localeCompare(a.iso)); }
+function locationStats(list) {
+  const trefs = new Set(list.map(e => e.tref)), fights = DATA.gefechte.filter(f => trefs.has(f[0]));
+  return { trefs, people: new Set(list.flatMap(e => namesOf(e, false))).size,
+    fights: fights.length, bouts: fights.reduce((n, f) => n + f[5].length / 2, 0) };
+}
+function showLocations() {
+  tipContext = CONTEXT_TIPS.locationList;
+  const places = [...new Set(Object.values(DATA.standorte))].map(place => ({ place, list: eventsAt(place) })).filter(x => x.list.length);
+  $('profile').replaceChildren(backButton(), el('h2', { text: 'Standortübersicht' }), simpleTable(
+    ['Standort', 'Events', 'Letztes Event', 'Teilnehmende', 'Gefechte', 'Gänge'],
+    places.sort((a, b) => b.list.length - a.list.length || a.place.localeCompare(b.place, 'de')).map(x => {
+      const s = locationStats(x.list);
+      return [locationLink(x.place), x.list.length, x.list[0].datum, s.people, s.fights, s.bouts];
+    })));
+}
+function showLocation(place) {
+  tipContext = CONTEXT_TIPS.locationList;
+  const box = $('profile'), list = eventsAt(place);
+  box.replaceChildren(backButton(), ' ', el('a', { class: 'ca-btn', href: '#standorte', text: 'Standortübersicht' }));
+  if (!list.length) { box.append(el('p', { class: 'meta', text: 'Zu diesem Standort gibt es keine Ergebnisse.' })); return; }
+  const s = locationStats(list);
+  const tile = (name, v) => el('div', { class: 'tile' }, el('span', {}, name, info(name, tipOf(name))), el('b', {}, v));
+  box.append(el('h2', { text: place }), el('div', { class: 'tiles' },
+    tile('Events', list.length), tile('Teilnehmende', s.people), teamsOf(list) ? tile('Teams', teamsOf(list)) : null, tile('Gefechte', s.fights), tile('Gänge', s.bouts)));
+  tipContext = CONTEXT_TIPS.locationEvents;
+  box.append(el('h3', { text: 'Events an diesem Standort' }), simpleTable(['Datum', 'Event', 'Teilnehmende'],
+    list.map(e => [e.datum, eventLink(e.tref, e.name), peopleOf(e)]), 2));
+  // podium per tournament
+  const podium = list.flatMap(e => [...e.lists.keys()].sort((a, b) => keyOrder(a).localeCompare(keyOrder(b))).map(key => {
+    const at = p => {
+      const names = e.lists.get(key).filter(x => x.t.platz === p).map(x => x.name);
+      return names.length ? el('span', {}, ...names.flatMap((n, i) => i ? [', ', personLink(n)] : [personLink(n)])) : '–';
+    };
+    return [e.datum, eventLink(e.tref, e.name), label(key), at(1), at(2), at(3)];
+  }));
+  box.append(el('h3', { text: 'Podium je Turnier' }), simpleTable(['Datum', 'Event', 'Turnier', '1. Platz', '2. Platz', '3. Platz'], podium, 6));
+  const rows = [], teams = [];
+  for (const [name, recs] of PEOPLE) {
+    const here = recs.filter(x => s.trefs.has(x.t.tref));
+    for (const x of here.filter(x => isTeam(x.key))) {
+      const st = statsOf(fightsOf(name, [x]).filter(f => f.t.tref === x.t.tref && f.key === x.key));
+      teams.push([x.t.datum, eventLink(x.t.tref, x.t.name), personLink(name), x.t.verein, tPlace(x.t), st.f, `${st.w} / ${st.d} / ${st.l}`, cleanText(st)]);
+    }
+    const own = here.filter(x => !isTeam(x.key));
+    if (!own.length) continue;
+    const st = statsOf(fightsOf(name, own).filter(f => s.trefs.has(f.t.tref) && !isTeam(f.key)));
+    rows.push({ name, st, events: new Set(own.map(x => x.t.tref)).size, medals: [1, 2, 3].map(p => own.filter(x => x.t.platz === p).length) });
+  }
+  rows.sort((a, b) => b.medals[0] - a.medals[0] || b.medals[1] - a.medals[1] || b.medals[2] - a.medals[2] || b.st.f - a.st.f);
+  tipContext = CONTEXT_TIPS.locationFencers;
+  box.append(el('h3', { text: 'Fechter:innen an diesem Standort' }), simpleTable(
+    ['Name', 'Ø Unbeschadet %', 'Events', 'Gefechte', 'S / U / N', 'Clean S / N / Doppel', 'Siege %', 'Podestplätze 1. / 2. / 3.'],
+    rows.map(r => [personLink(r.name), rate(r.st.u, r.st.n), r.events, r.st.f, `${r.st.w} / ${r.st.d} / ${r.st.l}`, cleanText(r.st), rate(r.st.w, r.st.f), r.medals.join(' / ')])));
+  if (teams.length) {
+    tipContext = CONTEXT_TIPS.locationTeams;
+    box.append(el('h3', { text: 'Teams an diesem Standort' }), simpleTable(['Datum', 'Event', 'Team', 'Mitglieder', 'Turnierplatz', 'Gefechte', 'S / U / N', 'Clean S / N / Doppel'], teams, 4));
+  }
+}
+
+// ---------- adjustable all-time list: per discipline or over all, number of counted events ----------
+const ewig = { mode: 'disziplin', n: 5 };   // n = 0: all events
+const sumText = x => (Math.round(x * 1000 + 1e-6) / 10).toFixed(1).replace('.', T(',', '.'));
+const ratesOf = x => { const [u, p, h, n] = x.roh; return [u / n, p / (3 * n), h / n]; };
+const compareTriples = (a, b) => { for (let i = 0; i < 3; i++) if (Math.abs(a[i] - b[i]) > 1e-9) return a[i] - b[i]; return 0; };
+function ewigSources(key) {
+  const lists = DATA.jahre.ewig;
+  if (ewig.mode === 'disziplin') return (lists[key] || []).map(r => [r.name, [[r, null]]]);
+  const people = new Map();
+  Object.keys(DATA.labels).forEach(k => (lists[k] || []).forEach((r, i) => {
+    const id = r.name === 'Anonymous' ? `Anonymous ${k} ${i}` : r.name;   // never merge anonymous rows
+    if (!people.has(id)) people.set(id, []);
+    people.get(id).push([r, k]);
+  }));
+  return [...people.values()].map(list => [list[0][0].name, list]);
+}
+function ewigRows(key, recompute) {
+  if (!recompute && ewig.mode === 'disziplin' && ewig.n === 5) return DATA.jahre.ewig[key];   // computed exactly by build.py
+  const sources = ewigSources(key), rows = ewigRank(sources);
+  const before = new Map(ewigRank(sources, DATA.neuestes && DATA.neuestes.tref).map(r => [r.source, r.platz]));
+  rows.forEach(r => { r.vorher = before.get(r.source) ?? null; });
+  return rows;
+}
+// ranking of the all-time list; `without` leaves one event out (standing before the latest event)
+function ewigRank(sources, without) {
+  const rows = sources.map(([name, list], source) => {
+    const turniere = list.flatMap(([r, k]) => r.turniere.filter(x => x.tref !== without).map(x => ({ ...x, disz: k })));
+    turniere.sort((a, b) => a.iso.localeCompare(b.iso));
+    const eligible = turniere.filter(x => x.status !== 'unter4').sort((a, b) => -compareTriples(ratesOf(a), ratesOf(b)));
+    const counted = new Set(ewig.n ? eligible.slice(0, ewig.n) : eligible);
+    const sums = [0, 1, 2].map(i => [...counted].reduce((s, x) => s + ratesOf(x)[i], 0));
+    turniere.forEach(x => { x.status = x.status === 'unter4' ? 'unter4' : counted.has(x) ? 'zaehlt' : 'gestrichen'; });
+    const total = [0, 1, 2, 3].map(i => turniere.reduce((s, x) => s + x.roh[i], 0));
+    const record = [0, 1, 2].map(i => turniere.reduce((s, x) => s + Number(x.sun.split(' / ')[i]), 0));
+    const cardsByEvent = new Map(turniere.map(x => [x.tref, x.karten]));   // cards are per event, not per discipline
+    return { source, name, verein: list[0][0].verein, turniere, sums, gew: counted.size,
+      score: counted.size ? sumText(sums[0]) : null, sp: counted.size ? sumText(sums[1]) : null, sh: counted.size ? sumText(sums[2]) : null,
+      gefechte: turniere.reduce((s, x) => s + x.gefechte, 0), gaenge: total[3], sun: record.join(' / '),
+      clean: [0, 1, 2].map(i => turniere.reduce((s, x) => s + Number(x.clean.split(' / ')[i]), 0)).join(' / '),
+      au: rate(total[0], total[3]), ap: rate(total[1], 3 * total[3]), ah: rate(total[2], total[3]),
+      karten: [0, 1, 2].map(i => [...cardsByEvent.values()].reduce((s, k) => s + k[i], 0)) };
+  });
+  const ranked = rows.filter(r => r.gew).sort((a, b) => -compareTriples(a.sums, b.sums) || a.name.localeCompare(b.name, 'de'));
+  ranked.forEach((r, i) => { r.platz = i && !compareTriples(ranked[i - 1].sums, r.sums) ? ranked[i - 1].platz : i + 1; });
+  return [...ranked, ...rows.filter(r => !r.gew).sort((a, b) => a.name.localeCompare(b.name, 'de'))];
+}
+
+function backButton() {
+  const back = el('button', { type: 'button', class: 'ca-btn', text: '← Zur Rangliste' });
+  back.addEventListener('click', () => { location.hash = encodeURIComponent(state.year + '/' + state.key); });
+  return back;
+}
+
+function route(initial) {
+  const raw = location.hash.slice(1);
+  if (['impressum', 'datenschutz'].includes(raw)) return;
+  const parts = decodeURIComponent(raw).split('/');
+  const isProfile = ['fechter', 'verein', 'vereine', 'event', 'events', 'turnier', 'turniere', 'standort', 'standorte'].includes(parts[0]);
+  closePop();
+  document.querySelector('.controls').hidden = isProfile;
+  document.querySelector('main .explain').hidden = isProfile;
+  $('profile').hidden = !isProfile;
+  if (isProfile) {
+    ['title', 'meta', 'rankwrap', 'found'].forEach(id => { $(id).hidden = true; });
+    document.querySelectorAll('img[data-weapon]').forEach(i => { i.hidden = i.dataset.weapon !== 'seitschwert'; });
+    ({ fechter: showProfile, verein: showClub, vereine: showClubRanking, event: showEvent, events: showEvents, turnier: showEvent, turniere: showTournaments, standort: showLocation, standorte: showLocations })[parts[0]](parts.slice(1).join('/'));
+    if (!initial) scrollTo(0, 0);
+    return;
+  }
+  if (DATA.jahre[parts[0]]) {
+    state.year = parts[0];
+    if (DATA.jahre[parts[0]][parts.slice(1).join('/')]) state.key = parts.slice(1).join('/');
+  }
+  $('title').hidden = $('meta').hidden = $('rankwrap').hidden = false;
+  render();
+  renderSearch();
+}
+addEventListener('hashchange', () => route(false));
+
+// the title leads back to the ranking overview (also out of a profile or the name search)
+$('homelink').addEventListener('click', ev => {
+  ev.preventDefault();
+  $('q').value = '';
+  history.pushState(null, '', location.pathname + location.search + '#' + encodeURIComponent((state.year || years[0]) + (state.key ? '/' + state.key : '')));
+  route(false);
+  scrollTo(0, 0);
+});
+
+$('foot').append(T(`Stand: ${DATA.stand} · Daten aus der Turniersoftware der Torneo-di-Spada-Liga, übernommen wie gespeichert · `,
+    `As of ${DATA.stand} · data from the Torneo di Spada league tournament software, as stored · `),
+  el('a', { href: '#impressum', text: 'Impressum' }), ' · ', el('a', { href: '#datenschutz', text: 'Datenschutz' }),
+  T(' · Schriften', ' · Fonts') + ': Jost, Cormorant Garamond (SIL Open Font License) · ' + T('Logos bereitgestellt von: ', 'Logos provided by: ') + ['DDHF', ...new Set(['Schildwache Potsdam e.V.', ...Object.keys(DATA.logos)])].join(', ')
+  + T(' (Rechte bei den jeweiligen Inhabern)', ' (rights remain with their owners)'));
+if (EN) {
+  document.documentElement.lang = 'en';
+  document.title = 'Torneo di Spada League – Annual Ranking';
+  document.querySelectorAll('.ca-titles h1, .ctl > span, .ctl > a.ca-btn').forEach(e => { e.textContent = t(e.textContent); });
+  document.querySelectorAll('.controls [aria-label]').forEach(e => e.setAttribute('aria-label', t(e.getAttribute('aria-label'))));
+  $('q').placeholder = 'Type a name …'; $('q').setAttribute('aria-label', 'Search by name');
+  document.querySelector('.report').innerHTML = EN_HTML.report;
+  document.querySelector('main .explain').innerHTML = EN_HTML.explain;
+  $('impressum').innerHTML = EN_HTML.impressum;
+  $('datenschutz').innerHTML = EN_HTML.datenschutz;
+}
+segButtons($('lang'), [['de', 'DE'], ['en', 'EN']], EN ? 'en' : 'de', lang => {
+  if ((lang === 'en') === EN) return;
+  try { localStorage.setItem('tds-lang', lang); } catch (e) {}
+  const q = new URLSearchParams(location.search);  // keep WordPress parameters such as ?page_id=
+  q.set('lang', lang);
+  location.href = location.pathname + '?' + q + location.hash;
+});
+if (keepAnchor) render(); else route(true);
+openLegal();
+</script>
+</body>
+</html>

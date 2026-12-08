@@ -1,0 +1,237 @@
+/* =====================================================================
+   CamarellArts – gemeinsame Designsprache aller Werkzeuge
+   (Startseite, ATLAS-Konfigurator, Griffgenerator …)
+
+   Hier stehen Farben, Schriften, Kopf- und Fußzeile, Schaltflächen,
+   Dialoge und Hinweise. Änderungen wirken in allen Werkzeugen.
+   Alle Klassen beginnen mit „ca-“, damit sie nicht mit App-Stilen kollidieren.
+   Hell/dunkel folgt dem System; <html data-theme="dark|light"> erzwingt ein Thema.
+   Schriften: fonts.css (lokal, kein Google-Abruf).
+   ===================================================================== */
+
+/* ---------- Farben & Schriften ---------- */
+:root{
+  --bg:#f3f2ef; --panel:#ffffff; --ink:#141414; --muted:#666462; --line:#e3e0db; --line2:#cfcbc5;
+  --accent:#9e0000; --accent-hover:#b51616; --accent-ink:#ffffff; --accent-weak:#f5e4e4;   /* Dunkelrot wie camarell.de */
+  --ok:#2f9e55;
+  --warn-bg:#fff3cf; --warn-ink:#674600; --err-bg:#fbe0de; --err-ink:#8a1b16; --info-bg:#eef0f3; --info-ink:#2f3a48;
+  --shadow:0 20px 60px rgba(0,0,0,.35);
+  --serif:"Cormorant Garamond",Garamond,Georgia,serif;
+  --sans:"Jost",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --rainbow:linear-gradient(90deg,#e40303 0 16.66%,#ff8c00 0 33.33%,#ffed00 0 50%,#008026 0 66.66%,#24408e 0 83.33%,#732982 0);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b0b0c; --panel:#151516; --ink:#ecebe7; --muted:#9b9893; --line:#262628; --line2:#36363b;
+    --accent:#d83c3c; --accent-hover:#e45454; --accent-ink:#ffffff; --accent-weak:#3a1a1a;
+    --ok:#5cc27f;
+    --warn-bg:#3a2e0e; --warn-ink:#f2d488; --err-bg:#3e1917; --err-ink:#f5b0aa; --info-bg:#1d2026; --info-ink:#c3ccd8;
+    --shadow:0 20px 60px rgba(0,0,0,.55);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b0b0c; --panel:#151516; --ink:#ecebe7; --muted:#9b9893; --line:#262628; --line2:#36363b;
+  --accent:#d83c3c; --accent-hover:#e45454; --accent-ink:#ffffff; --accent-weak:#3a1a1a;
+  --ok:#5cc27f;
+  --warn-bg:#3a2e0e; --warn-ink:#f2d488; --err-bg:#3e1917; --err-ink:#f5b0aa; --info-bg:#1d2026; --info-ink:#c3ccd8;
+  --shadow:0 20px 60px rgba(0,0,0,.55);
+  color-scheme:dark;
+}
+
+/* ---------- Grundlagen ---------- */
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+
+/* Logos passend zum Thema (schwarz auf hell, weiß auf dunkel) */
+.ca-only-dark{display:none}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .ca-only-dark{display:inline-block}
+  :root:not([data-theme="light"]) .ca-only-light{display:none}
+}
+:root[data-theme="dark"] .ca-only-dark{display:inline-block}
+:root[data-theme="dark"] .ca-only-light{display:none}
+
+/* ---------- Kopfzeile ---------- */
+.ca-header{position:relative;display:flex;align-items:center;gap:14px 18px;flex-wrap:wrap;padding:10px 18px 13px;
+  background:var(--panel);border-bottom:1px solid var(--line);font:15px/1.45 var(--sans);color:var(--ink)}
+.ca-header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--rainbow)}   /* Regenbogen aus dem Logo */
+.ca-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.ca-logo{width:42px;height:42px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--line2)}
+.ca-wordmark{font-family:var(--serif);font-weight:600;font-size:26px;letter-spacing:.2px;line-height:1;color:var(--ink)}
+.ca-wordmark span{color:var(--accent)}
+.ca-titles{border-left:1px solid var(--line2);padding-left:16px}
+.ca-titles h1{font-family:var(--serif);font-weight:700;font-size:21px;margin:0;line-height:1.1;color:var(--ink)}
+.ca-sub{color:var(--muted);font-size:13px}
+.ca-home{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.03em;color:var(--accent);text-decoration:none;margin-bottom:1px}
+.ca-home:hover{text-decoration:underline}
+.ca-spacer{flex:1}
+.ca-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+
+/* ---------- Schaltflächen ---------- */
+.ca-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line2);background:var(--panel);
+  color:var(--ink);padding:7px 12px;border-radius:8px;cursor:pointer;font:500 15px/1.45 var(--sans);text-decoration:none}
+.ca-btn:hover{border-color:var(--accent);color:var(--accent)}
+.ca-btn:disabled{opacity:.45;cursor:not-allowed}
+.ca-btn.ca-sm{padding:4px 10px;font-size:13px}
+.ca-btn.ca-primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.ca-btn.ca-primary:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:var(--accent-ink)}
+.ca-btn.ca-accent{border-color:var(--accent);color:var(--accent)}
+.ca-btn.ca-accent:hover{background:var(--accent);color:var(--accent-ink)}
+
+/* Segmentschalter (z. B. Basis/Erweitert, DE/EN) */
+.ca-seg{display:flex;background:var(--bg);border:1px solid var(--line2);border-radius:8px;padding:2px;gap:2px}
+.ca-seg button{flex:1;border:0;background:transparent;padding:6px 10px;border-radius:6px;cursor:pointer;
+  font:500 15px/1.45 var(--sans);color:var(--muted);white-space:nowrap}
+.ca-seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.ca-seg.ca-quiet button[aria-pressed="true"]{background:var(--panel);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.ca-seg.ca-lang{align-items:center;gap:3px;padding:3px;border:2px solid var(--accent);border-radius:10px;background:var(--panel)}
+.ca-seg.ca-lang .ca-globe{width:20px;height:20px;margin:0 4px 0 5px;color:var(--accent);flex:none}
+.ca-seg.ca-lang button{padding:5px 12px;font-size:14px;font-weight:600;color:var(--ink)}
+.ca-seg.ca-lang button:hover{color:var(--accent)}
+.ca-seg.ca-lang button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);box-shadow:none}
+.ca-seg.ca-lang button{display:flex;align-items:center;gap:6px;padding:5px 9px}
+.ca-flag{width:21px;height:14px;flex:none;border-radius:2px;box-shadow:0 0 0 1px rgba(128,128,128,.55)}
+.ca-more{position:relative}
+.ca-more-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:50;display:flex;flex-direction:column;gap:2px;min-width:160px;
+  padding:5px;background:var(--panel);border:2px solid var(--accent);border-radius:10px;box-shadow:var(--shadow)}
+.ca-more-menu[hidden]{display:none}
+
+/* Lizenzhinweis (mit Tooltip) und Spendenbutton in der Fußzeile */
+.ca-tip{position:relative;cursor:help;white-space:nowrap}
+.ca-i{display:inline-block;width:14px;height:14px;border:1px solid currentColor;border-radius:50%;font:italic 600 10px/13px Georgia,serif;text-align:center}
+.ca-tipbox{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);z-index:50;width:min(340px,80vw);white-space:normal;
+  padding:9px 12px;border:1px solid var(--line2);border-radius:8px;background:var(--panel);color:var(--ink);box-shadow:var(--shadow);
+  font-size:13px;line-height:1.45;display:none}
+.ca-tip:hover .ca-tipbox,.ca-tip:focus .ca-tipbox,.ca-tip:focus-within .ca-tipbox{display:block}
+.ca-footer a.ca-trnote{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.ca-donate{display:inline-flex;gap:8px;align-items:center;color:var(--ink);font-weight:600}
+.ca-footer .ca-donate a.ca-btn{color:var(--accent-ink);border:1px solid var(--accent);padding:1px 12px}
+
+/* Textlink als Schaltfläche, Kontrollkästchen */
+.ca-link{border:0;background:none;padding:0;color:var(--ink);cursor:pointer;font:inherit;
+  text-decoration:underline;text-underline-offset:2px;text-decoration-color:var(--line2)}
+.ca-link:hover{color:var(--accent);text-decoration-color:currentColor}
+.ca-check{display:flex;align-items:center;gap:8px;font-weight:500;cursor:pointer}
+.ca-check input{accent-color:var(--accent);width:16px;height:16px}
+
+/* ---------- Fußzeile ---------- */
+.ca-footer{display:flex;gap:6px 20px;align-items:center;padding:8px 18px;background:var(--panel);border-top:1px solid var(--line);
+  font:13px/1.45 var(--sans);color:var(--muted)}
+.ca-ftmain{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center}
+.ca-grp{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+.ca-lbl{font-weight:600;color:var(--ink)}
+.ca-lbl.ca-cta{color:var(--accent)}
+.ca-footer a{text-decoration:none;color:var(--ink);border-bottom:1px solid transparent}
+.ca-footer a:hover{color:var(--accent);border-bottom-color:currentColor}
+.ca-footer a.ca-support{color:var(--accent);font-weight:600}
+.ca-footer a.ca-rate{font-weight:600;padding:2px 9px;border:1px solid var(--line2);border-radius:999px}
+.ca-footer a.ca-rate:hover{border-color:var(--accent)}
+.ca-footer a.ca-ftbrand{display:flex;align-items:center;margin-right:6px;border:0}
+.ca-ftbrand img{height:44px;width:auto}
+.ca-note{flex-basis:100%;font-size:12px}
+.ca-sep{color:var(--line2)}
+
+/* ---------- Dialoge (Impressum, Datenschutz, Anleitungen …) ---------- */
+.ca-dlg{width:min(760px,calc(100vw - 32px));max-height:min(86vh,900px);padding:0;border:1px solid var(--line);border-radius:12px;
+  background:var(--panel);color:var(--ink);box-shadow:var(--shadow);font:15px/1.55 var(--sans)}
+.ca-dlg::backdrop{background:rgba(0,0,0,.45)}
+.ca-dlg[open]{display:flex;flex-direction:column}
+.ca-dlg-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px 10px;border-bottom:1px solid var(--line)}
+.ca-dlg-title{display:flex;align-items:center;gap:12px}
+.ca-dlg-badge{width:34px;height:34px}
+.ca-dlg-head h2{font-family:var(--serif);font-size:24px;font-weight:700;line-height:1.2;margin:0;color:var(--ink);
+  letter-spacing:0;text-transform:none;cursor:auto;display:block;user-select:text}
+.ca-dlg-head h2::after{content:none}
+.ca-dlg-body{overflow:auto;padding:6px 20px 20px}
+.ca-dlg-body h3{font-family:var(--serif);font-size:19px;font-weight:700;margin:16px 0 4px}
+.ca-dlg-body ul,.ca-dlg-body ol{padding-left:20px;margin:6px 0}
+.ca-dlg-body li{margin:4px 0}
+.ca-dlg-body a{color:var(--accent)}
+.ca-dlg-body a.ca-btn{text-decoration:none}
+.ca-dlg-body a.ca-btn.ca-primary{color:var(--accent-ink)}
+.ca-dlg-body .ca-cta{margin:14px 0 6px}
+.ca-dlg-body table{width:100%;border-collapse:collapse;margin:8px 0 4px;font-size:14px}
+.ca-dlg-body th{text-align:left;font-weight:600;border-bottom:1px solid var(--line2);padding:5px 8px 5px 0}
+.ca-dlg-body td{border-bottom:1px solid var(--line);padding:5px 8px 5px 0;vertical-align:top}
+.ca-ok{color:var(--ok);font-weight:600}
+.ca-bad{color:var(--accent);font-weight:600}
+.ca-src{font-size:13px;color:var(--muted);margin:2px 0 10px}                       /* Quellenangabe unter Tabellen */
+.ca-fine{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:14px}   /* Hinweis/Haftung */
+
+/* ---------- Download-Fenster (CA.download): links Spende, Bewertung, Lizenz; rechts Countdown und Dateien ---------- */
+.ca-dlg.ca-dlg-wide{width:min(880px,calc(100vw - 32px))}
+.ca-gate{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px;align-items:start;padding-top:12px}
+.ca-gate-notes{display:flex;flex-direction:column;gap:10px;min-width:0}
+.ca-gate-note{padding:10px 14px 12px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px}
+.ca-gate-note.ca-n-don{background:var(--accent-weak)}
+.ca-dlg-body .ca-gate-note h3{margin:0 0 4px}
+.ca-gate-note p{margin:0 0 8px;font-size:14px;line-height:1.5}
+.ca-gate-note p:last-child{margin-bottom:0}
+.ca-gate-row{display:flex;flex-wrap:wrap;gap:6px}
+.ca-gate-amts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}          /* Spendenbeträge als Kacheln */
+.ca-dlg-body a.ca-amt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 6px;
+  border:1px solid var(--accent);border-radius:8px;background:var(--panel);color:var(--ink);text-align:center;text-decoration:none;line-height:1.25}
+.ca-amt b{font-size:17px;color:var(--accent);white-space:nowrap}
+.ca-amt small{font-size:12px;color:var(--muted)}
+.ca-dlg-body a.ca-amt:hover{background:var(--accent)}
+.ca-amt:hover b,.ca-amt:hover small{color:var(--accent-ink)}
+.ca-dlg-body a.ca-gate-free{display:inline-block;margin-top:8px;font-size:13px}
+.ca-gate-note p.ca-gate-boost{margin:8px 0 0;font-size:13px;color:var(--muted)}
+.ca-gate-get{position:sticky;top:0;display:flex;flex-direction:column;gap:10px;padding:14px;border:1px solid var(--line2);border-radius:10px;background:var(--bg)}
+.ca-gate-stat{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.ca-ring{position:relative;width:64px;height:64px;flex:none}
+.ca-ring svg{display:block;width:100%;height:100%}
+.ca-ring-arc circle{fill:none;stroke-width:4}
+.ca-ring-bg{stroke:var(--line2)}
+.ca-ring-fg{stroke:var(--accent);stroke-linecap:round;transform:rotate(-90deg);transform-origin:center;animation:ca-ring 5s linear forwards}
+@keyframes ca-ring{from{stroke-dashoffset:0}to{stroke-dashoffset:125.66}}
+.ca-ring-n{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:600 22px/1 var(--sans);font-variant-numeric:tabular-nums;color:var(--ink)}
+.ca-ring-ok{display:none !important;color:var(--ok)}
+.ca-gate-get.ca-ready .ca-ring-arc,.ca-gate-get.ca-ready .ca-ring-n{display:none}
+.ca-gate-get.ca-ready .ca-ring-ok{display:block !important}
+.ca-gate-msg{margin:0;font-weight:600;color:var(--ink)}
+.ca-gate-zip{flex-direction:column;gap:1px;width:100%;padding:11px 12px;font-size:16px}
+.ca-gate-zip > span{display:inline-flex;align-items:center;gap:7px}
+.ca-gate-zip small{font-size:12px;font-weight:400;opacity:.9}
+.ca-dl-ico{width:19px;height:19px;flex:none}
+.ca-gate-more summary{cursor:pointer;font-size:13px;font-weight:500;color:var(--muted)}
+.ca-gate-more summary:hover{color:var(--accent)}
+.ca-gate-grp{margin-top:8px}
+.ca-gate-grp > span{display:block;margin-bottom:4px;font-size:12px;color:var(--muted)}
+.ca-gate-grp .ca-btn{flex:1}
+.ca-gate-fnote{margin:5px 0 0;font-size:12px;line-height:1.4;color:var(--muted)}
+.ca-gate-hint{margin:0;font-size:12px;line-height:1.4;color:var(--muted);text-align:center}
+@media (prefers-reduced-motion:reduce){.ca-ring-fg{animation:none}}
+@media (max-width:700px){          /* Handy: Hinweise oben, Download-Bereich bleibt unten sichtbar */
+  .ca-gate{grid-template-columns:minmax(0,1fr)}
+  .ca-gate-get{top:auto;bottom:-20px;margin:0 -20px -20px;   /* -20px = unterer Innenabstand des Dialogs */padding:10px 16px 14px;gap:8px;border-width:1px 0 0;border-radius:0;
+    background:var(--panel);box-shadow:0 -10px 24px rgba(0,0,0,.14)}
+  .ca-gate-stat{flex-direction:row;justify-content:center;text-align:left}
+  .ca-ring{width:40px;height:40px}
+  .ca-ring-n{font-size:16px}
+  .ca-gate-zip{padding:9px 12px}
+}
+
+/* ---------- Kurzmeldung ---------- */
+.ca-toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--panel);padding:8px 14px;
+  border-radius:8px;font:13px/1.4 var(--sans);opacity:0;transition:opacity .2s;pointer-events:none;z-index:60}
+.ca-toast.on{opacity:1}
+
+/* ---------- Schmale Bildschirme ---------- */
+@media (max-width:600px){          /* Handy: Sprachleiste so schmal wie möglich */
+  .ca-seg.ca-lang{gap:1px;padding:2px;border-width:1px}
+  .ca-seg.ca-lang .ca-globe,.ca-more-word{display:none}
+  .ca-seg.ca-lang button{gap:4px;padding:5px 7px;font-size:13px}
+  .ca-flag{width:18px;height:12px}
+}
+@media (max-width:900px){
+  .ca-tipbox{position:fixed;left:12px;right:12px;bottom:12px;width:auto;transform:none}   /* nie über den Rand hinaus */
+  .ca-titles{border-left:0;padding-left:0}
+  .ca-footer{flex-wrap:wrap;min-width:0}
+  .ca-ftmain{flex-basis:100%;max-width:100%}
+  .ca-note{min-width:0;max-width:100%;overflow-wrap:anywhere}
+  .ca-tip{white-space:normal}
+}
