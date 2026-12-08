@@ -146,8 +146,11 @@ function tdsr_compact_html(string $year = '', string $only = '', int $top = 0, b
         . '.tdsr-kompakt .tdsr-wrap{overflow-x:auto;margin:0 0 1.5em}.tdsr-kompakt table{width:100%;border-collapse:collapse;font-size:.95em}'
         . '.tdsr-kompakt th,.tdsr-kompakt td{padding:.3em .5em;border-bottom:1px solid rgba(128,128,128,.3);text-align:left;white-space:nowrap}'
         . '.tdsr-kompakt th{border-bottom:2px solid #faaf40}.tdsr-kompakt .n{text-align:right}.tdsr-kompakt td.v{white-space:normal}'
-        . '.tdsr-kompakt .tdsr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 1.5em}'
+        . '.tdsr-kompakt .tdsr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.5em}'
+        . '@media(max-width:700px){.tdsr-kompakt .tdsr-grid{grid-template-columns:1fr}}'
         . '.tdsr-kompakt .tdsr-grid h3{font-size:1.1em;margin:.5em 0 .3em}'
+        . '.tdsr-kompakt .tdsr-grid td,.tdsr-kompakt .tdsr-grid th{white-space:normal}.tdsr-kompakt .tdsr-grid .n{white-space:nowrap;width:1%}'
+        . '.tdsr-kompakt .tdsr-grid td.s{font-weight:700}'
         . '</style>';
     if ($choose) {
         $out .= '<p class="tdsr-years">' . $t('Jahr:', 'Year:') . ' ';
@@ -168,7 +171,7 @@ function tdsr_compact_html(string $year = '', string $only = '', int $top = 0, b
             $out .= '<div><h3>' . esc_html(($en ? $labels_en[$key] : $label) . ' ' . $year) . '</h3><div class="tdsr-wrap"><table><thead><tr>'
                 . '<th class="n">' . $t('Platz', 'Rank') . '</th><th>Name</th><th>' . $t('Verein', 'Club') . '</th><th class="n">Score</th></tr></thead><tbody>';
             foreach ($rows as $r) {
-                $out .= sprintf('<tr><td class="n">%d</td><td>%s</td><td class="v">%s</td><td class="n">%s</td></tr>', $r['platz'],
+                $out .= sprintf('<tr><td class="n">%d</td><td>%s</td><td class="v">%s</td><td class="n s">%s</td></tr>', $r['platz'],
                     esc_html($r['name']), esc_html($r['verein']), esc_html($en ? str_replace(',', '.', (string) $r['score']) : (string) $r['score']));
             }
             $out .= '</tbody></table></div></div>';
