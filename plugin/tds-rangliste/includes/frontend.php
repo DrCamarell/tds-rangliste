@@ -162,8 +162,6 @@ function tdsr_compact_html(string $year = '', string $only = '', int $top = 0, b
     if ($top) {
         $out .= '<div class="tdsr-grid">';
     }
-    // medals before places 1-3 (shared places get the same medal)
-    $rank = fn($p) => ([1 => '🥇 ', 2 => '🥈 ', 3 => '🥉 '][$p] ?? '') . $p;
     foreach (TDSR_LABELS as $key => $label) {
         if (($only !== '' && $only !== $key) || empty($d['jahre'][$year][$key])) {
             continue;
@@ -173,7 +171,7 @@ function tdsr_compact_html(string $year = '', string $only = '', int $top = 0, b
             $out .= '<div><h3>' . esc_html(($en ? $labels_en[$key] : $label) . ' ' . $year) . '</h3><div class="tdsr-wrap"><table><thead><tr>'
                 . '<th class="n">' . $t('Platz', 'Rank') . '</th><th>Name</th><th>' . $t('Verein', 'Club') . '</th><th class="n">Score</th></tr></thead><tbody>';
             foreach ($rows as $r) {
-                $out .= sprintf('<tr><td class="n">%s</td><td>%s</td><td class="v">%s</td><td class="n s">%s</td></tr>', $rank($r['platz']),
+                $out .= sprintf('<tr><td class="n">%d</td><td>%s</td><td class="v">%s</td><td class="n s">%s</td></tr>', $r['platz'],
                     esc_html($r['name']), esc_html($r['verein']), esc_html($en ? str_replace(',', '.', (string) $r['score']) : (string) $r['score']));
             }
             $out .= '</tbody></table></div></div>';
@@ -186,8 +184,8 @@ function tdsr_compact_html(string $year = '', string $only = '', int $top = 0, b
             . '<th class="n">' . $t('Turniere', 'Tournaments') . '</th><th class="n">' . $t('Gefechte', 'Fights') . '</th></tr></thead><tbody>';
         foreach ($rows as $r) {
             $num = fn($v) => $en ? str_replace(',', '.', (string) $v) : (string) $v;
-            $out .= sprintf('<tr><td class="n">%s</td><td>%s</td><td class="v">%s</td><td class="n">%s</td><td class="n">%s</td><td class="n">%s</td><td class="n">%d</td><td class="n">%d</td></tr>',
-                $rank($r['platz']), esc_html($r['name']), esc_html($r['verein']), esc_html($num($r['score'])), esc_html($num($r['sp'])),
+            $out .= sprintf('<tr><td class="n">%d</td><td>%s</td><td class="v">%s</td><td class="n">%s</td><td class="n">%s</td><td class="n">%s</td><td class="n">%d</td><td class="n">%d</td></tr>',
+                $r['platz'], esc_html($r['name']), esc_html($r['verein']), esc_html($num($r['score'])), esc_html($num($r['sp'])),
                 esc_html($num($r['sh'])), $r['gew'], $r['gefechte']);
         }
         $out .= '</tbody></table></div>';
