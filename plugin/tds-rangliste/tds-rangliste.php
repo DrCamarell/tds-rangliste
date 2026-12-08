@@ -2,7 +2,7 @@
 /**
  * Plugin Name: TdS-Rangliste
  * Description: Jahresranglisten der Torneo-di-Spada-Liga: Ergebnisse aus der Turniersoftware importieren, Wertung rechnen, Rangliste per Shortcode anzeigen.
- * Version: 0.1.4
+ * Version: 0.1.5
  * Requires at least: 6.4
  * Requires PHP: 8.1
  * Author: Schildwache Potsdam e.V.
@@ -14,7 +14,7 @@
 
 defined('ABSPATH') || exit;
 
-const TDSR_VERSION = '0.1.4';
+const TDSR_VERSION = '0.1.5';
 const TDSR_CAP = 'tdsr_manage';
 define('TDSR_DIR', __DIR__);
 define('TDSR_URL', plugin_dir_url(__FILE__));
