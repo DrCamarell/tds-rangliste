@@ -22,28 +22,58 @@ function tdsr_update_release(bool $force = false): ?array {
     if ($cached !== false) {
         return $cached ?: null;
     }
+    $errors = [];
+    $rel = tdsr_update_from_api($errors) ?? tdsr_update_from_web($errors);
+    update_option('tdsr_update_status', ['time' => time(), 'version' => $rel['version'] ?? '',
+        'source' => $rel['source'] ?? '', 'errors' => $errors], false);
+    set_site_transient('tdsr_update_release', $rel ?: [], $rel ? 6 * HOUR_IN_SECONDS : 15 * MINUTE_IN_SECONDS);
+    return $rel;
+}
+
+function tdsr_update_http_error($res): string {
+    return is_wp_error($res) ? $res->get_error_message() : 'HTTP ' . wp_remote_retrieve_response_code($res);
+}
+
+/** GitHub API (with release notes). Unauthenticated: 60 requests per hour per IP, shared hosts can hit that. */
+function tdsr_update_from_api(array &$errors): ?array {
     $res = wp_remote_get('https://api.github.com/repos/' . TDSR_GITHUB_REPO . '/releases/latest', [
         'timeout' => 10,
         'headers' => ['Accept' => 'application/vnd.github+json', 'User-Agent' => 'tds-rangliste/' . TDSR_VERSION],
     ]);
-    $rel = null;
-    if (!is_wp_error($res) && wp_remote_retrieve_response_code($res) === 200) {
-        $j = json_decode(wp_remote_retrieve_body($res), true);
-        $ver = ltrim((string) ($j['tag_name'] ?? ''), 'vV');
-        $pkg = '';
-        foreach ((array) ($j['assets'] ?? []) as $a) {
-            if (preg_match('/^tds-rangliste-[\w.\-]+\.zip$/', (string) ($a['name'] ?? ''))) {
-                $pkg = (string) $a['browser_download_url'];
-                break;
-            }
-        }
-        if (preg_match('/^\d+\.\d+(\.\d+)?$/', $ver) && str_starts_with($pkg, 'https://github.com/' . TDSR_GITHUB_REPO . '/')) {
-            $rel = ['version' => $ver, 'package' => $pkg, 'url' => (string) ($j['html_url'] ?? ''),
-                    'notes' => (string) ($j['body'] ?? ''), 'date' => (string) ($j['published_at'] ?? '')];
+    if (is_wp_error($res) || wp_remote_retrieve_response_code($res) !== 200) {
+        $errors[] = 'API: ' . tdsr_update_http_error($res);
+        return null;
+    }
+    $j = json_decode(wp_remote_retrieve_body($res), true);
+    $ver = ltrim((string) ($j['tag_name'] ?? ''), 'vV');
+    $pkg = '';
+    foreach ((array) ($j['assets'] ?? []) as $a) {
+        if (preg_match('/^tds-rangliste-[\w.\-]+\.zip$/', (string) ($a['name'] ?? ''))) {
+            $pkg = (string) $a['browser_download_url'];
+            break;
         }
     }
-    set_site_transient('tdsr_update_release', $rel ?: [], $rel ? 6 * HOUR_IN_SECONDS : HOUR_IN_SECONDS);
-    return $rel;
+    if (!preg_match('/^\d+\.\d+(\.\d+)?$/', $ver) || !str_starts_with($pkg, 'https://github.com/' . TDSR_GITHUB_REPO . '/')) {
+        $errors[] = 'API: unerwartete Antwort';
+        return null;
+    }
+    return ['version' => $ver, 'package' => $pkg, 'url' => (string) ($j['html_url'] ?? ''),
+            'notes' => (string) ($j['body'] ?? ''), 'date' => (string) ($j['published_at'] ?? ''), 'source' => 'API'];
+}
+
+/** Fallback without API limit: github.com/.../releases/latest redirects to .../releases/tag/vX.Y.Z. */
+function tdsr_update_from_web(array &$errors): ?array {
+    $base = 'https://github.com/' . TDSR_GITHUB_REPO . '/releases';
+    $res = wp_remote_head($base . '/latest', ['timeout' => 10, 'redirection' => 0,
+        'headers' => ['User-Agent' => 'tds-rangliste/' . TDSR_VERSION]]);
+    $loc = is_wp_error($res) ? '' : (string) wp_remote_retrieve_header($res, 'location');
+    if (!preg_match('~/releases/tag/v?(\d+\.\d+(?:\.\d+)?)$~', $loc, $m)) {
+        $errors[] = 'Web: ' . tdsr_update_http_error($res) . ($loc !== '' ? ' → ' . $loc : '');
+        return null;
+    }
+    $ver = $m[1];
+    return ['version' => $ver, 'package' => "$base/download/v$ver/tds-rangliste-$ver.zip", 'url' => "$base/tag/v$ver",
+            'notes' => '', 'date' => '', 'source' => 'Web'];
 }
 
 /** WordPress update check for plugins with Update URI on github.com. */

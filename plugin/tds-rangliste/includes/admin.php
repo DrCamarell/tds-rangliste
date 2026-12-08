@@ -433,8 +433,40 @@ function tdsr_page_settings(): void {
         . '(oder <code>vollbild</code>, <code>theme</code>). In der Kompaktansicht zusätzlich <code>jahr="2025"</code> '
         . 'und <code>rangliste="rapier_open"</code> (seitschwert_open, seitschwert_damen, rapier_open, rapier_damen).</p>';
     submit_button('Speichern');
+    echo '</form>';
+
+    $st = get_option('tdsr_update_status', []);
+    echo '<h2>Updates</h2><p>Installiert: <strong>' . esc_html(TDSR_VERSION) . '</strong>';
+    if (!empty($st['time'])) {
+        echo '<br>Zuletzt bei GitHub geprüft: ' . esc_html(wp_date('d.m.Y H:i', (int) $st['time']));
+        echo '<br>Ergebnis: ' . ($st['version'] !== '' ? 'neueste Version ' . esc_html($st['version']) . ' (über ' . esc_html($st['source']) . ')' : 'keine Antwort');
+        if (!empty($st['errors'])) {
+            echo '<br>Fehler: ' . esc_html(implode('; ', $st['errors']));
+        }
+    } else {
+        echo '<br>Noch nicht bei GitHub geprüft.';
+    }
+    echo '</p><form method="post" action="' . esc_url(admin_url('admin-post.php')) . '">';
+    wp_nonce_field('tdsr_update_check');
+    echo '<input type="hidden" name="action" value="tdsr_update_check">';
+    submit_button('Jetzt prüfen', 'secondary');
     echo '</form></div>';
 }
+
+add_action('admin_post_tdsr_update_check', function () {
+    tdsr_check('tdsr_update_check');
+    $rel = tdsr_update_release(true);
+    delete_site_transient('update_plugins');   // WordPress asks all update sources again
+    wp_update_plugins();
+    if (!$rel) {
+        $n = ['error', 'GitHub nicht erreichbar, Details unten.'];
+    } elseif (version_compare($rel['version'], TDSR_VERSION, '>')) {
+        $n = ['success', 'Version ' . $rel['version'] . ' ist verfügbar: unter Plugins aktualisieren.'];
+    } else {
+        $n = ['success', 'Version ' . TDSR_VERSION . ' ist aktuell.'];
+    }
+    tdsr_redirect('tdsr-settings', [], [$n]);
+});
 
 add_action('admin_post_tdsr_settings', function () {
     tdsr_check('tdsr_settings');
