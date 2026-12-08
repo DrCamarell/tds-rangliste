@@ -30,10 +30,10 @@ function tdsr_page_mode(?WP_Post $post): string {
 }
 
 add_shortcode('tds_rangliste', function ($atts) {
-    $atts = shortcode_atts(['anzeige' => '', 'jahr' => '', 'rangliste' => ''], (array) $atts, 'tds_rangliste');
+    $atts = shortcode_atts(['anzeige' => '', 'jahr' => '', 'rangliste' => '', 'top' => '0', 'jahrwahl' => 'ja'], (array) $atts, 'tds_rangliste');
     $mode = isset(TDSR_MODES[$atts['anzeige']]) ? $atts['anzeige'] : tdsr_display_mode();
     if ($mode === 'kompakt') {
-        return tdsr_compact_html($atts['jahr'], $atts['rangliste']);
+        return tdsr_compact_html($atts['jahr'], $atts['rangliste'], max(0, (int) $atts['top']), $atts['jahrwahl'] !== 'nein');
     }
     if ($mode !== 'theme') {
         // Only reached where the page is not taken over (excerpt, widget): link to the page instead.
@@ -124,18 +124,20 @@ function tdsr_page_data(): array {
 
 /**
  * The four rankings of one year as plain tables in the theme. Year from ?tdsr_jahr= or the attribute jahr, else the
- * current season; rangliste="rapier_open" etc. shows only that ranking. ?lang=en switches the headings.
+ * current season; rangliste="rapier_open" etc. shows only that ranking. English on ?lang=en or on an English
+ * Polylang page. top="5": short form, only places 1-5 with rank, name, club and score, tables side by side.
+ * jahrwahl="nein": no year links and ?tdsr_jahr= is ignored, so several years can sit on one page.
  */
-function tdsr_compact_html(string $year = '', string $only = ''): string {
+function tdsr_compact_html(string $year = '', string $only = '', int $top = 0, bool $choose = true): string {
     $d = tdsr_page_data();
-    $en = ($_GET['lang'] ?? '') === 'en';
+    $en = ($_GET['lang'] ?? '') === 'en' || (function_exists('pll_current_language') && pll_current_language() === 'en');
     $t = fn($de, $e) => esc_html($en ? $e : $de);
     $years = array_values(array_filter(array_map('strval', array_keys($d['jahre'] ?? [])), fn($y) => $y !== 'ewig'));   // JSON keys "2025" become ints
     rsort($years);
     if (!$years) {
         return '<p>' . $t('Noch keine Ergebnisse.', 'No results yet.') . '</p>';
     }
-    $req = sanitize_text_field(wp_unslash($_GET['tdsr_jahr'] ?? ''));
+    $req = $choose ? sanitize_text_field(wp_unslash($_GET['tdsr_jahr'] ?? '')) : '';
     $year = in_array($req, $years, true) ? $req : (in_array($year, $years, true) ? $year : $years[0]);
     $labels_en = ['seitschwert_open' => 'Sidesword Open', 'seitschwert_damen' => 'Sidesword Women+',
         'rapier_open' => 'Rapier Open', 'rapier_damen' => 'Rapier Women+'];
@@ -144,17 +146,34 @@ function tdsr_compact_html(string $year = '', string $only = ''): string {
         . '.tdsr-kompakt .tdsr-wrap{overflow-x:auto;margin:0 0 1.5em}.tdsr-kompakt table{width:100%;border-collapse:collapse;font-size:.95em}'
         . '.tdsr-kompakt th,.tdsr-kompakt td{padding:.3em .5em;border-bottom:1px solid rgba(128,128,128,.3);text-align:left;white-space:nowrap}'
         . '.tdsr-kompakt th{border-bottom:2px solid #faaf40}.tdsr-kompakt .n{text-align:right}.tdsr-kompakt td.v{white-space:normal}'
+        . '.tdsr-kompakt .tdsr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 1.5em}'
+        . '.tdsr-kompakt .tdsr-grid h3{font-size:1.1em;margin:.5em 0 .3em}'
         . '</style>';
-    $out .= '<p class="tdsr-years">' . $t('Jahr:', 'Year:') . ' ';
-    foreach ($years as $y) {
-        $out .= '<a class="' . ($y === $year ? 'on' : '') . '" href="' . esc_url(add_query_arg('tdsr_jahr', $y)) . '">' . esc_html($y) . '</a>';
+    if ($choose) {
+        $out .= '<p class="tdsr-years">' . $t('Jahr:', 'Year:') . ' ';
+        foreach ($years as $y) {
+            $out .= '<a class="' . ($y === $year ? 'on' : '') . '" href="' . esc_url(add_query_arg('tdsr_jahr', $y)) . '">' . esc_html($y) . '</a>';
+        }
+        $out .= '</p>';
     }
-    $out .= '</p>';
+    if ($top) {
+        $out .= '<div class="tdsr-grid">';
+    }
     foreach (TDSR_LABELS as $key => $label) {
         if (($only !== '' && $only !== $key) || empty($d['jahre'][$year][$key])) {
             continue;
         }
-        $rows = array_filter($d['jahre'][$year][$key], fn($r) => $r['platz'] !== null);
+        $rows = array_filter($d['jahre'][$year][$key], fn($r) => $r['platz'] !== null && (!$top || $r['platz'] <= $top));
+        if ($top) {
+            $out .= '<div><h3>' . esc_html(($en ? $labels_en[$key] : $label) . ' ' . $year) . '</h3><div class="tdsr-wrap"><table><thead><tr>'
+                . '<th class="n">' . $t('Platz', 'Rank') . '</th><th>Name</th><th>' . $t('Verein', 'Club') . '</th><th class="n">Score</th></tr></thead><tbody>';
+            foreach ($rows as $r) {
+                $out .= sprintf('<tr><td class="n">%d</td><td>%s</td><td class="v">%s</td><td class="n">%s</td></tr>', $r['platz'],
+                    esc_html($r['name']), esc_html($r['verein']), esc_html($en ? str_replace(',', '.', (string) $r['score']) : (string) $r['score']));
+            }
+            $out .= '</tbody></table></div></div>';
+            continue;
+        }
         $out .= '<h3>' . esc_html(($en ? $labels_en[$key] : $label) . ' ' . $year) . '</h3><div class="tdsr-wrap"><table><thead><tr>'
             . '<th class="n">' . $t('Platz', 'Rank') . '</th><th>Name</th><th>' . $t('Verein', 'Club') . '</th>'
             . '<th class="n" title="' . $t('Summe Unbeschadet % der besten 3 Turniere', 'Sum of unharmed % of the best 3 tournaments') . '">Score</th>'
@@ -169,6 +188,9 @@ function tdsr_compact_html(string $year = '', string $only = ''): string {
         $out .= '</tbody></table></div>';
     }
     $full = add_query_arg(array_filter(['tdsr_view' => '1', 'lang' => $en ? 'en' : null]), home_url('/')) . '#' . rawurlencode($year);
+    if ($top) {
+        return $out . '</div><p><a href="' . esc_url($full) . '">' . $t('Vollständige Rangliste ', 'Full ranking ') . esc_html($year) . ' →</a></p></div>';
+    }
     $out .= '<p>' . $t('Score = Summe der Unbeschadet-Quoten der besten 3 Turniere mit mindestens 4 Gefechten. ', 'Score = sum of the unharmed rates of the best 3 tournaments with at least 4 fights. ')
         . '<a href="' . esc_url($full) . '">' . $t('Ausführliche Ansicht mit Profilen, Events und ewiger Liste →', 'Full view with profiles, events and all-time list →') . '</a></p>';
     $out .= '<p><small>' . $t('Stand: ', 'As of: ') . esc_html($d['stand'] ?? '') . '</small></p></div>';
