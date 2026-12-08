@@ -28,6 +28,7 @@ require_once TDSR_DIR . '/includes/frontend.php';
 if (is_admin()) {
     require_once TDSR_DIR . '/includes/admin.php';
     require_once TDSR_DIR . '/includes/admin_config.php';
+    require_once TDSR_DIR . '/includes/ddhf.php';
 }
 
 register_activation_hook(__FILE__, function () {

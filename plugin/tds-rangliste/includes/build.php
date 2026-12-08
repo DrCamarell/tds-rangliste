@@ -668,6 +668,34 @@ function tdsr_compute(): array {
         }
     }
 
+    // placings for the DDHF export, with the club as registered at the event (before the membership rule)
+    $export = [];
+    foreach ($stages as $tk => $st) {
+        [$tref, $key] = explode(TDSR_SEP, $tk, 2);
+        $yk = $year_of($tref) . TDSR_SEP . $key;
+        $place = [];
+        foreach ($entries[$yk] as $root => $by_t) {
+            if (isset($by_t[$tref])) {
+                $place[(string) $root] = $by_t[$tref]->platz;
+            }
+        }
+        $rang = tdsr_split_ties($place, $st);
+        $rows = [];
+        foreach ($entries[$yk] as $root => $by_t) {
+            if (!isset($by_t[$tref])) {
+                continue;
+            }
+            $root = (string) $root;
+            $e = $by_t[$tref];
+            $secret = isset($hidden[$root]);
+            $rows[] = ['platz' => $e->platz, 'rang' => $rang[$root], 'anonym' => $secret, 'name' => $secret ? '' : $persons->display($root),
+                'verein' => $secret ? '' : $clubs->display($e->verein), 'stufe' => $e->stufe];
+        }
+        usort($rows, fn($a, $b) => ($a['rang'] <=> $b['rang']) ?: strcmp($a['name'], $b['name']));
+        $export[] = ['event' => $tref, 'titel' => $first_of[$tref][0], 'datum' => $tdates[$tref][0], 'turnier' => $key,
+            'label' => TDSR_LABELS[$key] ?? $key, 'feld' => count($rows), 'format' => $formats["$tref|$key"], 'rows' => $rows];
+    }
+
     // membership: a newly registered club applies from then on
     $as_registered = [];
     foreach ($cfg['mitgliedschaften']['wie_gemeldet'] ?? [] as $n) {
@@ -819,7 +847,7 @@ function tdsr_compute(): array {
             'datum' => tdsr_date_range(...($tdates[$latest] ?? [$latest_day, $latest_day]))],
         'logos' => (object) $logo_urls,
     ];
-    return ['data' => $data, 'report' => $rep, 'counts' => ['events' => count($first_of), 'categories' => count($loaded),
+    return ['data' => $data, 'report' => $rep, 'placings' => $export, 'counts' => ['events' => count($first_of), 'categories' => count($loaded),
         'bouts' => array_sum(array_map(fn($r) => count($r[6]), $loaded))]];
 }
 
@@ -895,6 +923,7 @@ function tdsr_rebuild(): array {
     file_put_contents("$dir/data.json", $json);
     $meta = $r['counts'] + ['time' => current_time('mysql'), 'seconds' => round(microtime(true) - $t0, 1), 'bytes' => strlen($json)];
     update_option('tdsr_report', $r['report'], false);
+    update_option('tdsr_placings', $r['placings'], false);   // DDHF export; not public (names of hidden persons are empty)
     update_option('tdsr_built', $meta, false);
     return $meta;
 }

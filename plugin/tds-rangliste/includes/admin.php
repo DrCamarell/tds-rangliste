@@ -264,6 +264,15 @@ function tdsr_page_event(): void {
         echo '</form>';
     }
 
+    // DDHF export
+    $ts = $e['counts'] ? tdsr_ddhf_tournaments(tdsr_tref($e)) : [];
+    if ($ts) {
+        $url = wp_nonce_url(add_query_arg(['action' => 'tdsr_ddhf', 'id' => $id], admin_url('admin-post.php')), 'tdsr_ddhf_' . $id);
+        echo '<h2>DDHF-Meldung</h2><p>Ergebnisse in der Vorlage des DDHF-Ligamanagers, ein Blatt je Liga-Turnier ('
+            . esc_html(implode(', ', array_column($ts, 'label'))) . '). Platz als Zahl, Verein wie beim Event gemeldet, '
+            . 'Anonyme als „' . TDSR_DDHF_ANONYMOUS . '“.</p><p><a class="button" href="' . esc_url($url) . '">DDHF-Meldung herunterladen (xlsx)</a></p>';
+    }
+
     // 3) event data
     echo '<h2>Eventdaten</h2><form method="post" action="' . $post . '">';
     wp_nonce_field('tdsr_event_save');

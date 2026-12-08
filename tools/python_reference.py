@@ -27,6 +27,9 @@ def capture(results, **kw):
     start = html.index("const DATA = ") + len("const DATA = ")
     data, _ = json.JSONDecoder().raw_decode(html[start:].replace(r"<\/", "</"))
     out.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    placings = build.OUT / "platzierungen.json"  # input of export_ddhf.py
+    if placings.exists():
+        out.with_suffix(".placings.json").write_text(placings.read_text(encoding="utf-8"), encoding="utf-8")
     return out
 
 
