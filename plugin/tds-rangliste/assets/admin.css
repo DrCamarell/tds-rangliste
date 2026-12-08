@@ -1,0 +1,6 @@
+.tdsr .tdsr-src { color: #646970; font-size: 12px; }
+.tdsr .tdsr-warn { color: #b32d2e; }
+.tdsr .tdsr-todo td { background: #fcf0e3; }
+.tdsr .tdsr-cats input[name$="[stages]"] { width: 14em; }
+.tdsr .tdsr-del, .tdsr .tdsr-danger { color: #b32d2e; }
+.tdsr .button.tdsr-danger { border-color: #b32d2e; }

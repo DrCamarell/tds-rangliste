@@ -1,0 +1,10 @@
+dist/
+tests/shots/
+__pycache__/
+*.pyc
+migration/
+
+# internal notes, kept local only
+CLAUDE.md
+STATUS.md
+BACKLOG.md
