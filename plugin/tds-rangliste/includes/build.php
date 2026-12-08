@@ -352,6 +352,7 @@ function tdsr_compute(): array {
         $bucket = &$entries[$yk];
         $fights = [];
         $fight_pair = [];
+        $stats = [];   // pool round only, for the cross-check with sheet "Ranking"
         foreach ($bouts as $b) {
             $p1 = $b['p1'];
             $p2 = $b['p2'];
@@ -375,6 +376,12 @@ function tdsr_compute(): array {
                 $e = $bucket[$root][$tref];
                 $e->add($m, $th, $fkey);
                 $e->verein = $clubs->alias_key($tm) ?: $e->verein;
+                if ($b['section'] === 'Pool') {
+                    $stats[$me] ??= [0, 0, 0];
+                    $stats[$me][0] += (int) ($th === 0);
+                    $stats[$me][1] += $m;
+                    $stats[$me][2] += (int) ($m === 3);
+                }
             }
         }
         foreach ($fights as $fkey => $bs) {
@@ -469,6 +476,11 @@ function tdsr_compute(): array {
             }
         }
         foreach ($ranking as $num => $r) {
+            $own = $stats[$num] ?? [0, 0, 0];
+            if ($r['raw'] !== $own) {
+                $rep['Gegenprobe Blatt „Ranking“'][] = "$tname / $cname: {$r['name']} – Ranking U/P/3 = " . implode('/', array_map('strval', $r['raw']))
+                    . ', aus Gängen ' . implode('/', $own);
+            }
             if (!empty($fid[$num])) {
                 $ck = $tref . TDSR_SEP . $persons->find($fid[$num]);
                 $old = $cards[$ck] ?? [0, 0, 0];
@@ -481,6 +493,39 @@ function tdsr_compute(): array {
         if (array_sum($c)) {
             [$tref, $root] = explode(TDSR_SEP, $ck);
             $rep['Karten (nur Anzeige, T8)'][] = "$tref: " . $persons->display($root) . " – " . implode('|', $c);
+        }
+    }
+
+    // name variant suggestions (similar_text instead of difflib: suggestions only)
+    $roots = [];
+    foreach (array_keys($persons->spellings) as $k) {
+        $roots[$persons->find((string) $k)] = true;
+    }
+    $roots = array_map('strval', array_keys($roots));
+    sort($roots, SORT_STRING);
+    $tokens = fn($x) => implode(' ', (function ($w) { sort($w, SORT_STRING); return $w; })(explode(' ', $x)));
+    foreach ($roots as $i => $a) {
+        for ($j = $i + 1, $n = count($roots); $j < $n; $j++) {
+            $b = $roots[$j];
+            similar_text($a, $b, $pct);
+            if ($pct >= 85 || $tokens($a) === $tokens($b)) {
+                $rep['Mögliche Schreibvarianten (Personen)'][] = '„' . $persons->display($a) . '“ ↔ „' . $persons->display($b) . '“';
+            }
+        }
+    }
+    $ckeys = array_values(array_filter(array_map('strval', array_keys($clubs->spellings)), fn($k) => $k !== ''));
+    sort($ckeys, SORT_STRING);
+    foreach ($ckeys as $i => $a) {
+        for ($j = $i + 1, $n = count($ckeys); $j < $n; $j++) {
+            $b = $ckeys[$j];
+            similar_text($a, $b, $pct);
+            if ($pct >= 80 || (min(strlen($a), strlen($b)) >= 6 && (str_contains($a, $b) || str_contains($b, $a)))) {
+                $rep['Mögliche Schreibvarianten (Vereine)'][] = '„' . $clubs->display($a) . '“ ↔ „' . $clubs->display($b) . '“';
+            }
+        }
+        if (count($clubs->spellings[$a]) > 1) {
+            $other = array_filter(array_map('strval', array_keys($clubs->spellings[$a])), fn($x) => $x !== $clubs->display($a));
+            $rep['Vereine automatisch angeglichen'][] = '„' . $clubs->display($a) . '“ ← „' . implode('“, „', $other) . '“';
         }
     }
 
