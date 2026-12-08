@@ -8,6 +8,7 @@ add_action('admin_menu', function () {
     add_submenu_page('tdsr', 'Events', 'Events', TDSR_CAP, 'tdsr', 'tdsr_page_events');
     add_submenu_page('tdsr', 'Event bearbeiten', '', TDSR_CAP, 'tdsr-event', 'tdsr_page_event');
     add_submenu_page('tdsr', 'Datenübernahme', 'Datenübernahme', TDSR_CAP, 'tdsr-migration', 'tdsr_page_migration');
+    add_submenu_page('tdsr', 'Einstellungen', 'Einstellungen', TDSR_CAP, 'tdsr-settings', 'tdsr_page_settings');
 });
 
 /* Hide the editor entry in the menu (reachable from the event list only). */
@@ -404,4 +405,33 @@ add_action('admin_post_tdsr_migration', function () {
     }
     $msgs[] = tdsr_after_change();
     tdsr_redirect('tdsr', [], $msgs);
+});
+
+// ------------------------------------------------------------------ settings
+
+function tdsr_page_settings(): void {
+    $mode = tdsr_display_mode();
+    echo '<div class="wrap tdsr"><h1>TdS-Rangliste: Einstellungen</h1>';
+    tdsr_notice();
+    echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '">';
+    wp_nonce_field('tdsr_settings');
+    echo '<input type="hidden" name="action" value="tdsr_settings"><h2>Anzeige</h2>'
+        . '<p>Gilt für jede Seite mit dem Shortcode <code>[tds_rangliste]</code>.</p><fieldset>';
+    foreach (TDSR_MODES as $k => $label) {
+        printf('<p><label><input type="radio" name="display" value="%s"%s> %s</label></p>', esc_attr($k), checked($mode, $k, false), esc_html($label));
+    }
+    echo '</fieldset><p class="description">Einzelne Seiten können abweichen: <code>[tds_rangliste anzeige="kompakt"]</code> '
+        . '(oder <code>vollbild</code>, <code>theme</code>). In der Kompaktansicht zusätzlich <code>jahr="2025"</code> '
+        . 'und <code>rangliste="rapier_open"</code> (seitschwert_open, seitschwert_damen, rapier_open, rapier_damen).</p>';
+    submit_button('Speichern');
+    echo '</form></div>';
+}
+
+add_action('admin_post_tdsr_settings', function () {
+    tdsr_check('tdsr_settings');
+    $m = sanitize_key(wp_unslash($_POST['display'] ?? ''));
+    if (isset(TDSR_MODES[$m])) {
+        update_option('tdsr_display', $m, false);
+    }
+    tdsr_redirect('tdsr-settings', [], [['success', 'Einstellungen gespeichert.']]);
 });
