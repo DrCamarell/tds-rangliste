@@ -25,6 +25,7 @@ require_once TDSR_DIR . '/includes/storage.php';
 require_once TDSR_DIR . '/includes/import.php';
 require_once TDSR_DIR . '/includes/build.php';
 require_once TDSR_DIR . '/includes/frontend.php';
+require_once TDSR_DIR . '/includes/updater.php';
 if (is_admin()) {
     require_once TDSR_DIR . '/includes/admin.php';
     require_once TDSR_DIR . '/includes/admin_config.php';
