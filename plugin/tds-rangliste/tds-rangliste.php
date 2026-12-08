@@ -23,6 +23,7 @@ require_once TDSR_DIR . '/includes/db.php';
 require_once TDSR_DIR . '/includes/xlsx.php';
 require_once TDSR_DIR . '/includes/storage.php';
 require_once TDSR_DIR . '/includes/import.php';
+require_once TDSR_DIR . '/includes/build.php';
 if (is_admin()) {
     require_once TDSR_DIR . '/includes/admin.php';
 }

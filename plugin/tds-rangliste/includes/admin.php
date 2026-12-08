@@ -73,6 +73,21 @@ function tdsr_uploaded(string $field): array {
     return $out;
 }
 
+/** Recompute the rankings after a change; returns a notice. */
+function tdsr_after_change(): array {
+    try {
+        $m = tdsr_rebuild();
+        return ['info', sprintf('Ranglisten neu berechnet: %d Events, %d Kategorien, %d Gänge (%s s).', $m['events'], $m['categories'], $m['bouts'], $m['seconds'])];
+    } catch (Throwable $ex) {
+        return ['error', 'Neuberechnung fehlgeschlagen: ' . $ex->getMessage()];
+    }
+}
+
+add_action('admin_post_tdsr_rebuild', function () {
+    tdsr_check('tdsr_rebuild');
+    tdsr_redirect('tdsr', [], [tdsr_after_change()]);
+});
+
 // ------------------------------------------------------------------ events list
 
 function tdsr_page_events(): void {
@@ -106,6 +121,14 @@ function tdsr_page_events(): void {
             $todo ? '<span class="tdsr-warn">' . esc_html(implode(', ', array_unique($todo))) . '</span>' : '✓');
     }
     echo '</tbody></table>';
+
+    $built = get_option('tdsr_built');
+    echo '<p><form method="post" action="' . esc_url(admin_url('admin-post.php')) . '">';
+    wp_nonce_field('tdsr_rebuild');
+    echo '<input type="hidden" name="action" value="tdsr_rebuild">'
+        . ($built ? esc_html(sprintf('Zuletzt berechnet: %s (%d Gänge). ', date_i18n('d.m.Y H:i', strtotime($built['time'])), $built['bouts'])) : 'Noch nicht berechnet. ');
+    submit_button('Neu berechnen', 'secondary', 'submit', false);
+    echo '</form></p>';
 
     echo '<h2>Neues Event</h2><form method="post" action="' . esc_url(admin_url('admin-post.php')) . '">';
     wp_nonce_field('tdsr_event_save');
@@ -152,7 +175,7 @@ add_action('admin_post_tdsr_event_save', function () {
     }
     $id = tdsr_save_event($data, $id);
     tdsr_fill_date($id);
-    tdsr_redirect('tdsr-event', ['id' => $id], [['success', 'Event gespeichert.']]);
+    tdsr_redirect('tdsr-event', ['id' => $id], [['success', 'Event gespeichert.'], tdsr_after_change()]);
 });
 
 /** Empty date -> first fight day from the exports. */
@@ -283,6 +306,9 @@ add_action('admin_post_tdsr_upload', function () {
         }
     }
     tdsr_fill_date($id);
+    if ($msgs) {
+        $msgs[] = tdsr_after_change();
+    }
     tdsr_redirect('tdsr-event', ['id' => $id], $msgs ?: [['warning', 'Keine Datei ausgewählt.']]);
 });
 
@@ -313,7 +339,7 @@ add_action('admin_post_tdsr_cats_save', function () {
         tdsr_save_category(['ranking' => $rank, 'discipline' => $rank === 'extra' ? $disc : '',
             'stages' => wp_json_encode((object) $stages)], (int) $cid);
     }
-    tdsr_redirect('tdsr-event', ['id' => $id], array_merge([['success', 'Zuordnung gespeichert.']], $err));
+    tdsr_redirect('tdsr-event', ['id' => $id], array_merge([['success', 'Zuordnung gespeichert.']], $err, [tdsr_after_change()]));
 });
 
 add_action('admin_post_tdsr_cat_delete', function () {
@@ -324,7 +350,7 @@ add_action('admin_post_tdsr_cat_delete', function () {
         wp_die('Kategorie nicht gefunden.', 404);
     }
     tdsr_delete_category($cid);
-    tdsr_redirect('tdsr-event', ['id' => $c['event_id']], [['success', "Kategorie „{$c['name']}“ gelöscht."]]);
+    tdsr_redirect('tdsr-event', ['id' => $c['event_id']], [['success', "Kategorie „{$c['name']}“ gelöscht."], tdsr_after_change()]);
 });
 
 add_action('admin_post_tdsr_event_delete', function () {
@@ -334,7 +360,7 @@ add_action('admin_post_tdsr_event_delete', function () {
     if ($e) {
         tdsr_delete_event($id);
     }
-    tdsr_redirect('tdsr', [], [['success', 'Event „' . ($e['name'] ?? '') . '“ gelöscht.']]);
+    tdsr_redirect('tdsr', [], [['success', 'Event „' . ($e['name'] ?? '') . '“ gelöscht.'], tdsr_after_change()]);
 });
 
 // ------------------------------------------------------------------ migration
@@ -376,5 +402,6 @@ add_action('admin_post_tdsr_migration', function () {
     foreach ($r['warnings'] as $w) {
         $msgs[] = ['warning', $w];
     }
+    $msgs[] = tdsr_after_change();
     tdsr_redirect('tdsr', [], $msgs);
 });

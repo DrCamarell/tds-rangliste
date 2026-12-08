@@ -4,7 +4,7 @@ Jahresranglisten der Torneo-di-Spada-Liga (HEMA) als WordPress-Plugin für schil
 Ergebnisse kommen als Excel-Exporte aus der Turniersoftware und werden im WordPress-Backend hochgeladen.
 Das Plugin rechnet die Wertung und zeigt die Ranglisten per Shortcode an.
 
-Stand: 0.1.0, Grundgerüst und Import. Rechnung und Anzeige folgen.
+Stand: Import und Rechnung fertig (Ergebnis identisch mit der Python-Version), Anzeige folgt.
 
 ## Aufbau
 
@@ -13,7 +13,8 @@ Stand: 0.1.0, Grundgerüst und Import. Rechnung und Anzeige folgen.
 - `tools/build_zip.py` → `dist/tds-rangliste-<version>.zip` (Installation: Plugins → Installieren → Plugin hochladen).
 - `tools/testenv.py`: lokale Test-WordPress (SQLite, Port 8097).
 - `tools/export_migration.py`: Paket für die einmalige Übernahme aus der bisherigen Python-Version.
-- `tests/`: `admin_test.py` (Backend), `xlsx_test.py` (Excel-Leser gleich openpyxl).
+- `tests/`: `admin_test.py` (Backend), `xlsx_test.py` (Excel-Leser gleich openpyxl), `parity_test.py`
+  (Rechnung gleich der Python-Version, Referenz über `tools/python_reference.py`).
 
 Keine Turnierdaten oder Namen in dieses Repository einchecken (`migration/` ist ausgeschlossen).
 
