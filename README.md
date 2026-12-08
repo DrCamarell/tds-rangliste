@@ -18,6 +18,11 @@ Stand: Import und Rechnung fertig (Ergebnis identisch mit der Python-Version), A
 
 Keine Turnierdaten oder Namen in dieses Repository einchecken (`migration/` ist ausgeschlossen).
 
+## Release
+
+Version in `tds-rangliste.php` erhöhen (Header und `TDSR_VERSION`), `python tools/build_zip.py`, dann ein GitHub-Release
+`vX.Y.Z` mit `dist/tds-rangliste-X.Y.Z.zip` anlegen. Installierte Plugins bieten das Update dann im WordPress-Backend an.
+
 ## Lizenz
 
 GPL-3.0-or-later
